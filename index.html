@@ -693,6 +693,21 @@
               <div id="postPressCheckboxes" class="postpress-list"></div>
             </div>
 
+            <!-- Agent Engine Mode -->
+            <div class="agent-mode-box">
+              <div class="form-group" style="margin-bottom: 8px;">
+                <label for="engineMode">โหมดประมวลผลเบื้องหลัง (Calculation Agent Mode)</label>
+                <select id="engineMode" onchange="toggleApiKeyInput()">
+                  <option value="local" selected>⚡ คำนวณด้วย Agent Formula Engine ในระบบ (ดึงฐานข้อมูลชีตล่าสุดเรียลไทม์)</option>
+                  <option value="gemini">🤖 ส่งให้ Gemini API คำนวณเบื้องหลังด้วย JSON Prompt (ต้องใส่ API Key)</option>
+                </select>
+              </div>
+              <div id="geminiApiGroup" style="display: none; margin-top: 8px;">
+                <label for="geminiApiKey">Google AI Studio API Key <span class="label-hint">(ใช้เฉพาะการทดสอบในเบราว์เซอร์ของคุณ)</span></label>
+                <input type="password" id="geminiApiKey" placeholder="AIzaSy...">
+              </div>
+            </div>
+
             <button type="submit" class="btn btn-primary btn-block" id="calcSubmitBtn">
               ตกลง — คำนวณต้นทุนและราคาเสนอขาย
             </button>
@@ -705,7 +720,7 @@
             <div class="card-header">
               <div>
                 <h2 class="card-title" id="resultsTitle">2. ผลลัพธ์การคำนวณจาก Agent</h2>
-                <p class="card-desc" id="resultSubtitle">แสดงผลการใช้วัตถิดิบ ปริมาณหมึก โครงสร้างต้นทุน และราคาเสนอขาย</p>
+                <p class="card-desc" id="resultSubtitle">แสดงผลการใช้วัตถิบ ปริมาณหมึก โครงสร้างต้นทุน และราคาเสนอขาย</p>
               </div>
               <span class="status-pill" id="engineStatusBadge">ซิงค์จาก Google Sheets</span>
             </div>
@@ -902,6 +917,19 @@
     }
 
     let appConfig = getInitialConfig();
+
+    // Try loading saved state
+    try {
+      const saved = localStorage.getItem('siam_print_estimator_config_v3');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && Array.isArray(parsed.papers) && Array.isArray(parsed.rollMaterials)) {
+          appConfig = Object.assign(getInitialConfig(), parsed);
+        }
+      }
+    } catch (e) {
+      // Ignore restrictions
+    }
 
     function persistConfig() {
       try {
@@ -1467,7 +1495,6 @@ ${ppLines}
       return parseFloat(clean);
     }
 
-    // Safe integer parser
     function parseSafeInt(val) {
       if (val === undefined || val === null) return NaN;
       const clean = String(val).replace(/,/g, '').replace(/[^0-9-]/g, '').trim();
