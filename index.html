@@ -570,14 +570,6 @@
       margin-bottom: var(--space-4);
       display: none;
     }
-
-    .agent-mode-box {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px;
-      margin-bottom: var(--space-4);
-    }
   </style>
 </head>
 <body>
@@ -828,7 +820,6 @@
     // =========================================================
     // 1. DEFAULT CONFIGURATION & STATE (Syncable with Google Sheets)
     // =========================================================
-    // User newly published Google Sheet token link
     const SPREADSHEET_ID = '2PACX-1vTP62g6PuEbiLIJiii5GECD91JX6i2bxnaF8F0cgWoFdmOek-cCNeEjMvaIqYnZ9UqwWTYOdS6aK5mU';
     
     // Sub-sheets GID mapping
@@ -1469,6 +1460,19 @@ ${ppLines}
       }
     }
 
+    // Defensive formatting-robust parsers
+    function parseSafeFloat(val) {
+      if (val === undefined || val === null) return NaN;
+      const clean = String(val).replace(/,/g, '').replace(/[^0-9.-]/g, '').trim();
+      return parseFloat(clean);
+    }
+
+    function parseSafeInt(val) {
+      if (val === undefined || val === null) return NaN;
+      const clean = String(val).replace(/,/g, '').replace(/[^0-9-]/g, '').trim();
+      return parseInt(clean, 10);
+    }
+
     async function syncAllGoogleSheets() {
       const errBox = document.getElementById('googleSyncErrorBox');
       const succBox = document.getElementById('googleSyncSuccessBox');
@@ -1497,12 +1501,12 @@ ${ppLines}
         const newPapers = [];
         paperRows.forEach((row, i) => {
           const name = findCsvValue(row, ['name', 'ชื่อ', 'รายการ', 'วัตถุดิบ', 'ชนิดกระดาษ']) || `กระดาษนำเข้า #${i+1}`;
-          const width = parseFloat(findCsvValue(row, ['width', 'กว้าง'])) || 635;
-          const length = parseFloat(findCsvValue(row, ['length', 'ยาว'])) || 889;
-          const price = parseFloat(findCsvValue(row, ['price', 'ราคา', 'ราคาต่อรีม'])) || 3000;
-          const sheets = parseInt(findCsvValue(row, ['sheets', 'แผ่น', 'จำนวนแผ่น', 'sheetsperream']), 10) || 500;
+          const width = parseSafeFloat(findCsvValue(row, ['width', 'กว้าง'])) || 635;
+          const length = parseSafeFloat(findCsvValue(row, ['length', 'ยาว'])) || 889;
+          const price = parseSafeFloat(findCsvValue(row, ['price', 'ราคา', 'ราคาต่อรีม'])) || 3000;
+          const sheets = parseSafeInt(findCsvValue(row, ['sheets', 'แผ่น', 'จำนวนแผ่น', 'sheetsperream'])) || 500;
           
-          if (name && !isNaN(width) && !isNaN(length) && !isNaN(price) && !isNaN(sheets) && width > 0 && length > 0) {
+          if (name && !isNaN(width) && !isNaN(length) && !isNaN(price) && !isNaN(sheets) && width > 0 && length > 0 && sheets > 0 && price > 0) {
             newPapers.push({ id: 'p_sync_' + i + '_' + SPREADSHEET_ID.substring(0, 5), name, width, length, pricePerReam: price, sheetsPerReam: sheets });
           }
         });
@@ -1517,11 +1521,11 @@ ${ppLines}
         const newRolls = [];
         rollRows.forEach((row, i) => {
           const name = findCsvValue(row, ['name', 'ชื่อ', 'รายการ', 'วัตถุดิบ', 'ชนิดฟิล์ม']) || `ฟิล์มนำเข้า #${i+1}`;
-          const width = parseFloat(findCsvValue(row, ['width', 'กว้าง', 'หน้ากว้าง'])) || 762;
-          const gsm = parseFloat(findCsvValue(row, ['gsm', 'GSM', 'น้ำหนัก'])) || 20;
-          const price = parseFloat(findCsvValue(row, ['price', 'ราคา', 'ราคาต่อกิโลกรัม'])) || 120;
+          const width = parseSafeFloat(findCsvValue(row, ['width', 'กว้าง', 'หน้ากว้าง'])) || 762;
+          const gsm = parseSafeFloat(findCsvValue(row, ['gsm', 'GSM', 'น้ำหนัก'])) || 20;
+          const price = parseSafeFloat(findCsvValue(row, ['price', 'ราคา', 'ราคาต่อกิโลกรัม'])) || 120;
           
-          if (name && !isNaN(width) && !isNaN(gsm) && !isNaN(price) && width > 0) {
+          if (name && !isNaN(width) && !isNaN(gsm) && !isNaN(price) && width > 0 && gsm > 0 && price > 0) {
             newRolls.push({ id: 'r_sync_' + i + '_' + SPREADSHEET_ID.substring(0, 5), name, width, gsm, pricePerKg: price });
           }
         });
@@ -1537,10 +1541,10 @@ ${ppLines}
         ppRows.forEach((row, i) => {
           const name = findCsvValue(row, ['item_name', 'name', 'ชื่อรายการ', 'ชื่องานหลังพิมพ์']) || `งานหลังพิมพ์ #${i+1}`;
           const type = findCsvValue(row, ['unit_type', 'type', 'รูปแบบ', 'ประเภทการคิด']) || 'setup_plus_piece';
-          const setup = parseFloat(findCsvValue(row, ['setup_cost', 'setup', 'ค่าบล็อก', 'ค่าตั้งต้น'])) || 500;
-          const rate = parseFloat(findCsvValue(row, ['unit_cost', 'rate', 'ราคาต่อหน่วย'])) || 0.15;
+          const setup = parseSafeFloat(findCsvValue(row, ['setup_cost', 'setup', 'ค่าบล็อก', 'ค่าตั้งต้น'])) || 500;
+          const rate = parseSafeFloat(findCsvValue(row, ['unit_cost', 'rate', 'ราคาต่อหน่วย'])) || 0.15;
           
-          if (name && !isNaN(setup) && !isNaN(rate)) {
+          if (name && !isNaN(setup) && !isNaN(rate) && setup >= 0 && rate >= 0) {
             newPostPress.push({ id: 'pp_sync_' + i + '_' + Date.now(), name, unitType: type, setupCost: setup, unitRate: rate, checkedByDefault: i < 3 });
           }
         });
@@ -1557,8 +1561,8 @@ ${ppLines}
         appConfig.sheetLaborEnergyCache = {};
         cfgRows.forEach(row => {
           const key = findCsvValue(row, ['parameter_key', 'key', 'รหัสพารามิเตอร์']);
-          const val = parseFloat(findCsvValue(row, ['value', 'ค่า', 'จำนวนเงิน', 'ตัวเลข']));
-          if (key && !isNaN(val)) {
+          const val = parseSafeFloat(findCsvValue(row, ['value', 'ค่า', 'จำนวนเงิน', 'ตัวเลข']));
+          if (key && !isNaN(val) && val >= 0) {
             appConfig.sheetLaborEnergyCache[key] = val;
           }
         });
