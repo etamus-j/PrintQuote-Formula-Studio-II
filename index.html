@@ -828,7 +828,8 @@
     // =========================================================
     // 1. DEFAULT CONFIGURATION & STATE (Syncable with Google Sheets)
     // =========================================================
-    const SPREADSHEET_ID = '1Ehc5FpIfvSB-Fauwq3AHwf6Q66AjgN-rkqERI0Q2GA8';
+    // User newly published Google Sheet token link
+    const SPREADSHEET_ID = '2PACX-1vTP62g6PuEbiLIJiii5GECD91JX6i2bxnaF8F0cgWoFdmOek-cCNeEjMvaIqYnZ9UqwWTYOdS6aK5mU';
     
     // Sub-sheets GID mapping
     const GID_MAP = {
@@ -1453,8 +1454,20 @@ ${ppLines}
     }
 
     // =========================================================
-    // 6. GOOGLE SHEETS FULL AUTO SYNC ENGINE
+    // 6. GOOGLE SHEETS FULL AUTO SYNC ENGINE & ROUTE NORMALIZER
     // =========================================================
+    function getSyncUrl(sheetKey) {
+      const id = SPREADSHEET_ID;
+      const gid = GID_MAP[sheetKey];
+      // Autodetect published web sheets token vs edit spreadsheets ID
+      if (id.startsWith('2PACX-') || id.includes('pub')) {
+        const cleanId = id.replace(/.*\/d\/e\/|.*\/d\/|\/pub.*/g, '');
+        return `https://docs.google.com/spreadsheets/d/e/${cleanId}/pub?output=csv&gid=${gid}`;
+      } else {
+        return `https://docs.google.com/spreadsheets/d/${id}/export?format=csv&gid=${gid}`;
+      }
+    }
+
     async function syncAllGoogleSheets() {
       const errBox = document.getElementById('googleSyncErrorBox');
       const succBox = document.getElementById('googleSyncSuccessBox');
@@ -1474,8 +1487,8 @@ ${ppLines}
       }
 
       try {
-        // Step 1: Sync papers
-        const paperCsvUrl = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/export?format=csv&gid=${GID_MAP.papers}`;
+        // Step 1: Sync papers using defensive route normalizer URL
+        const paperCsvUrl = getSyncUrl('papers');
         const paperRes = await fetch(paperCsvUrl);
         if (!paperRes.ok) throw new Error('ไม่สามารถเข้าถึงแท็บ papers ได้');
         const paperText = await paperRes.text();
@@ -1492,7 +1505,7 @@ ${ppLines}
         if (newPapers.length > 0) appConfig.papers = newPapers;
 
         // Step 2: Sync rollMaterials
-        const rollCsvUrl = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/export?format=csv&gid=${GID_MAP.rollMaterials}`;
+        const rollCsvUrl = getSyncUrl('rollMaterials');
         const rollRes = await fetch(rollCsvUrl);
         if (!rollRes.ok) throw new Error('ไม่สามารถเข้าถึงแท็บ rollMaterials ได้');
         const rollText = await rollRes.text();
@@ -1508,7 +1521,7 @@ ${ppLines}
         if (newRolls.length > 0) appConfig.rollMaterials = newRolls;
 
         // Step 3: Sync post_press_costs
-        const ppCsvUrl = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/export?format=csv&gid=${GID_MAP.post_press_costs}`;
+        const ppCsvUrl = getSyncUrl('post_press_costs');
         const ppRes = await fetch(ppCsvUrl);
         if (!ppRes.ok) throw new Error('ไม่สามารถเข้าถึงแท็บ post_press_costs ได้');
         const ppText = await ppRes.text();
@@ -1524,7 +1537,7 @@ ${ppLines}
         if (newPostPress.length > 0) appConfig.postPressItems = newPostPress;
 
         // Step 4: Sync config_labor_energy parameters
-        const cfgCsvUrl = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/export?format=csv&gid=${GID_MAP.config_labor_energy}`;
+        const cfgCsvUrl = getSyncUrl('config_labor_energy');
         const cfgRes = await fetch(cfgCsvUrl);
         if (!cfgRes.ok) throw new Error('ไม่สามารถเข้าถึงแท็บ config_labor_energy ได้');
         const cfgText = await cfgRes.text();
@@ -1649,6 +1662,7 @@ ${ppLines}
       });
     }
 
+    // Escape HTML Helper
     function escapeHtml(str) {
       return String(str || '')
         .replace(/&/g, '&amp;')
