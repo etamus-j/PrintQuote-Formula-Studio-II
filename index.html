@@ -1501,7 +1501,10 @@ ${ppLines}
           const length = parseFloat(findCsvValue(row, ['length', 'ยาว'])) || 889;
           const price = parseFloat(findCsvValue(row, ['price', 'ราคา', 'ราคาต่อรีม'])) || 3000;
           const sheets = parseInt(findCsvValue(row, ['sheets', 'แผ่น', 'จำนวนแผ่น', 'sheetsperream']), 10) || 500;
-          newPapers.push({ id: 'p_sync_' + i + '_' + SPREADSHEET_ID.substring(0, 5), name, width, length, pricePerReam: price, sheetsPerReam: sheets });
+          
+          if (name && !isNaN(width) && !isNaN(length) && !isNaN(price) && !isNaN(sheets) && width > 0 && length > 0) {
+            newPapers.push({ id: 'p_sync_' + i + '_' + SPREADSHEET_ID.substring(0, 5), name, width, length, pricePerReam: price, sheetsPerReam: sheets });
+          }
         });
         if (newPapers.length > 0) appConfig.papers = newPapers;
 
@@ -1517,7 +1520,10 @@ ${ppLines}
           const width = parseFloat(findCsvValue(row, ['width', 'กว้าง', 'หน้ากว้าง'])) || 762;
           const gsm = parseFloat(findCsvValue(row, ['gsm', 'GSM', 'น้ำหนัก'])) || 20;
           const price = parseFloat(findCsvValue(row, ['price', 'ราคา', 'ราคาต่อกิโลกรัม'])) || 120;
-          newRolls.push({ id: 'r_sync_' + i + '_' + SPREADSHEET_ID.substring(0, 5), name, width, gsm, pricePerKg: price });
+          
+          if (name && !isNaN(width) && !isNaN(gsm) && !isNaN(price) && width > 0) {
+            newRolls.push({ id: 'r_sync_' + i + '_' + SPREADSHEET_ID.substring(0, 5), name, width, gsm, pricePerKg: price });
+          }
         });
         if (newRolls.length > 0) appConfig.rollMaterials = newRolls;
 
@@ -1533,7 +1539,10 @@ ${ppLines}
           const type = findCsvValue(row, ['unit_type', 'type', 'รูปแบบ', 'ประเภทการคิด']) || 'setup_plus_piece';
           const setup = parseFloat(findCsvValue(row, ['setup_cost', 'setup', 'ค่าบล็อก', 'ค่าตั้งต้น'])) || 500;
           const rate = parseFloat(findCsvValue(row, ['unit_cost', 'rate', 'ราคาต่อหน่วย'])) || 0.15;
-          newPostPress.push({ id: 'pp_sync_' + i + '_' + Date.now(), name, unitType: type, setupCost: setup, unitRate: rate, checkedByDefault: i < 3 });
+          
+          if (name && !isNaN(setup) && !isNaN(rate)) {
+            newPostPress.push({ id: 'pp_sync_' + i + '_' + Date.now(), name, unitType: type, setupCost: setup, unitRate: rate, checkedByDefault: i < 3 });
+          }
         });
         if (newPostPress.length > 0) appConfig.postPressItems = newPostPress;
 
