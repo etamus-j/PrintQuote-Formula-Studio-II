@@ -1459,12 +1459,13 @@ ${ppLines}
     function getSyncUrl(sheetKey) {
       const id = SPREADSHEET_ID;
       const gid = GID_MAP[sheetKey];
+      const cacheBust = `&_cb=${Date.now()}`;
       // Autodetect published web sheets token vs edit spreadsheets ID
       if (id.startsWith('2PACX-') || id.includes('pub')) {
         const cleanId = id.replace(/.*\/d\/e\/|.*\/d\/|\/pub.*/g, '');
-        return `https://docs.google.com/spreadsheets/d/e/${cleanId}/pub?output=csv&gid=${gid}`;
+        return `https://docs.google.com/spreadsheets/d/e/${cleanId}/pub?output=csv&gid=${gid}${cacheBust}`;
       } else {
-        return `https://docs.google.com/spreadsheets/d/${id}/export?format=csv&gid=${gid}`;
+        return `https://docs.google.com/spreadsheets/d/${id}/export?format=csv&gid=${gid}${cacheBust}`;
       }
     }
 
@@ -1500,7 +1501,7 @@ ${ppLines}
           const length = parseFloat(findCsvValue(row, ['length', 'ยาว'])) || 889;
           const price = parseFloat(findCsvValue(row, ['price', 'ราคา', 'ราคาต่อรีม'])) || 3000;
           const sheets = parseInt(findCsvValue(row, ['sheets', 'แผ่น', 'จำนวนแผ่น', 'sheetsperream']), 10) || 500;
-          newPapers.push({ id: 'p_sync_' + i + '_' + Date.now(), name, width, length, pricePerReam: price, sheetsPerReam: sheets });
+          newPapers.push({ id: 'p_sync_' + i + '_' + SPREADSHEET_ID.substring(0, 5), name, width, length, pricePerReam: price, sheetsPerReam: sheets });
         });
         if (newPapers.length > 0) appConfig.papers = newPapers;
 
@@ -1516,7 +1517,7 @@ ${ppLines}
           const width = parseFloat(findCsvValue(row, ['width', 'กว้าง', 'หน้ากว้าง'])) || 762;
           const gsm = parseFloat(findCsvValue(row, ['gsm', 'GSM', 'น้ำหนัก'])) || 20;
           const price = parseFloat(findCsvValue(row, ['price', 'ราคา', 'ราคาต่อกิโลกรัม'])) || 120;
-          newRolls.push({ id: 'r_sync_' + i + '_' + Date.now(), name, width, gsm, pricePerKg: price });
+          newRolls.push({ id: 'r_sync_' + i + '_' + SPREADSHEET_ID.substring(0, 5), name, width, gsm, pricePerKg: price });
         });
         if (newRolls.length > 0) appConfig.rollMaterials = newRolls;
 
