@@ -818,7 +818,7 @@
 
   <script>
     // =========================================================
-    // 0. GLOBAL ERROR WATCHDOG
+    // 0. GLOBAL ERROR WATCHDOG & HELPERS (Fully Hoisted)
     // =========================================================
     window.onerror = function(message, source, lineno, colno, error) {
       const errBox = document.getElementById('calcErrorBox');
@@ -828,6 +828,21 @@
       }
       return false; // let it also log to browser console
     };
+
+    function formatMoney(num) {
+      return Number(num || 0).toLocaleString('th-TH', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
 
     // =========================================================
     // 1. DEFAULT CONFIGURATION & STATE (Syncable with Google Sheets)
@@ -914,14 +929,6 @@
       }
     } catch (e) {
       // Ignore restrictions
-    }
-
-    function persistConfig() {
-      try {
-        localStorage.setItem('siam_print_estimator_config_v3', JSON.stringify(appConfig));
-      } catch (e) {
-        // Ignore restrictions
-      }
     }
 
     // Toggle print technology
