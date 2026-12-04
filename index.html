@@ -571,7 +571,7 @@
       display: none;
     }
   </style>
-</head>
+<style data-link-removed-style>a[data-link-removed],a[href*="zPythonSafez"]:not([onclick]){pointer-events:none!important;cursor:default!important;opacity:.6}</style></head>
 <body>
 
   <!-- Top Header -->
@@ -818,6 +818,18 @@
 
   <script>
     // =========================================================
+    // 0. GLOBAL ERROR WATCHDOG
+    // =========================================================
+    window.onerror = function(message, source, lineno, colno, error) {
+      const errBox = document.getElementById('calcErrorBox');
+      if (errBox) {
+        errBox.innerHTML = `<strong>⚠️ ตรวจพบข้อผิดพลาดในระบบแอปพลิเคชัน:</strong><br>${message}<br><small>ที่มา: ${source}:${lineno}:${colno}</small>`;
+        errBox.style.display = 'block';
+      }
+      return false; // let it also log to browser console
+    };
+
+    // =========================================================
     // 1. DEFAULT CONFIGURATION & STATE (Syncable with Google Sheets)
     // =========================================================
     const SPREADSHEET_ID = '2PACX-1vTP62g6PuEbiLIJiii5GECD91JX6i2bxnaF8F0cgWoFdmOek-cCNeEjMvaIqYnZ9UqwWTYOdS6aK5mU';
@@ -952,6 +964,7 @@
       }
 
       renderEstimatorPaperOptions();
+      renderEstimatorPostPressOptions(); // Ensure checkboxes are rendered on startup
       runCalculation();
     }
 
@@ -1620,6 +1633,8 @@ ${ppLines}
       const result = [];
       if (lines.length === 0) return result;
       
+      // Safety check
+      if (!lines[0]) return result;
       const headers = lines[0].split(',').map(h => h.trim().replace(/^["']|["']$/g, '').toLowerCase());
       
       for (let i = 1; i < lines.length; i++) {
@@ -1654,13 +1669,14 @@ ${ppLines}
     }
 
     function findCsvValue(row, keys) {
+      if (!row) return '';
       for (let k of keys) {
         const cleanedKey = k.toLowerCase();
         if (row[cleanedKey] !== undefined && row[cleanedKey] !== '') {
           return row[cleanedKey];
         }
         for (let header in row) {
-          if (header.includes(cleanedKey) && row[header] !== '') {
+          if (header && header.includes(cleanedKey) && row[header] !== '') {
             return row[header];
           }
         }
@@ -1668,12 +1684,204 @@ ${ppLines}
       return '';
     }
 
-    // Initialize Helpers
-    function formatMoney(num) {
-      return Number(num || 0).toLocaleString('th-TH', {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
+    async function runCalculation(e) {
+      if (e) e.preventDefault();
+      const errBox = document.getElementById('calcErrorBox');
+      errBox.style.display = 'none';
+
+      try {
+        const selectedPostPressIds = [];
+        document.querySelectorAll('#postPressCheckboxes input[type="checkbox"]:checked').forEach(cb => {
+          selectedPostPressIds.push(cb.value);
+        });
+
+        const inputs = {
+          jobName: document.getElementById('jobName').value.trim() || 'งานพิมพ์และบรรจุภัณฑ์',
+          pieceWidth: parseFloat(document.getElementById('pieceWidth').value) || 0,
+          pieceLength: parseFloat(document.getElementById('pieceLength').value) || 0,
+          cylinderCircum: parseFloat(document.getElementById('cylinderCircum').value) || 550,
+          gravureMargin: parseFloat(document.getElementById('gravureMargin').value) || 12,
+          orderQty: Math.max(1, parseInt(document.getElementById('orderQty').value, 10) || 1000),
+          colorCount: parseInt(document.getElementById('colorCount').value, 10) || 4,
+          materialId: document.getElementById('materialSelect').value,
+          inkCoveragePct: Math.min(100, Math.max(1, parseFloat(document.getElementById('inkCoveragePct').value) || 35)),
+          selectedPostPressIds
+        };
+
+        let calc;
+        if (appConfig.printSystem === 'offset') {
+          calc = computeOffsetEstimate(inputs);
+        } else {
+          calc = computeGravureEstimate(inputs);
+        }
+
+        if (calc.error) {
+          errBox.textContent = calc.error;
+          errBox.style.display = 'block';
+          return;
+        }
+
+        const mode = document.getElementById('engineMode').value;
+        const badge = document.getElementById('engineStatusBadge');
+
+        if (mode === 'gemini') {
+          const apiKey = document.getElementById('geminiApiKey').value.trim();
+          if (!apiKey) {
+            errBox.textContent = 'กรุณากรอก Google AI Studio API Key หรือเลือกโหมด "คำนวณด้วย Agent Formula Engine"';
+            errBox.style.display = 'block';
+            return;
+          }
+          badge.textContent = '⏳ กำลังวิเคราะห์ร่วมกับ Gemini API...';
+          document.getElementById('calcSubmitBtn').disabled = true;
+          try {
+            const promptText = buildSystemPromptString() + `\n\nสเปกงานปัจจุบัน:\n- เทคโนโลยี: ${appConfig.printSystem}\n- ชื่องาน: ${inputs.jobName}\n- ขนาด: ${inputs.pieceWidth} x ${inputs.pieceLength} มม.\n- จำนวนผลิต: ${inputs.orderQty}\n- จำนวนสี: ${inputs.colorCount} สี\n- วัตถุดิบ: ${calc.materialName}`;
+            const response = await fetch(`about:invalid#zPythonSafez`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: promptText }] }],
+                generationConfig: { responseMimeType: 'application/json' }
+              })
+            });
+            const data = await response.json();
+            if (data.error) {
+              throw new Error(data.error.message || 'Gemini API Error');
+            }
+            const aiJson = JSON.parse(data.candidates[0].content.parts[0].text);
+            if (aiJson.explanation) {
+              calc.explanation = `[วิเคราะห์จาก Gemini]: ${aiJson.explanation}`;
+            }
+            badge.textContent = '🤖 ประมวลผลผ่าน AI สำเร็จ';
+          } catch (err) {
+            errBox.textContent = 'ไม่สามารถดึงข้อมูลจาก Gemini ได้ (' + err.message + ') แสดงผลด้วยระบบคำนวณภายในแอปแทน';
+            errBox.style.display = 'block';
+            badge.textContent = '⚡ คำนวณด้วยระบบภายในโรงพิมพ์';
+          } finally {
+            document.getElementById('calcSubmitBtn').disabled = false;
+          }
+        } else {
+          badge.textContent = `⚡ คำนวณตามสูตรโรงพิมพ์ (${appConfig.printSystem.toUpperCase()})`;
+        }
+
+        renderEstimateResult(inputs, calc);
+      } catch (err) {
+        console.error("Calculation crashed:", err);
+        errBox.textContent = 'เกิดข้อผิดพลาดขัดข้องในการคำนวณ (โปรดตรวจสอบความถูกต้องของชีตของคุณ): ' + err.message;
+        errBox.style.display = 'block';
+      }
+    }
+
+    function renderEstimateResult(inputs, calc) {
+      document.getElementById('resultSubtitle').textContent = `ชื่องาน: ${inputs.jobName} | จำนวน ${inputs.orderQty.toLocaleString()} ชิ้น | เทคโนโลยีพิมพ์: ${appConfig.printSystem.toUpperCase()} | พิมพ์ ${inputs.colorCount} สี`;
+
+      // KPIs
+      document.getElementById('kpiUps').textContent = `${calc.bestUps} ชิ้น/รอบ`;
+      document.getElementById('kpiUpsSub').textContent = calc.metaOrientationSub || `${calc.chosenCols} × ${calc.chosenRows} ชิ้น`;
+
+      document.getElementById('kpiTotalSheets').textContent = calc.kpiSheetsValue;
+      document.getElementById('kpiSheetsSub').textContent = calc.kpiSheetsSubText;
+
+      document.getElementById('kpiInkKg').textContent = `${calc.totalInkKg.toFixed(2)} กก.`;
+      document.getElementById('kpiInkSub').textContent = `ถมหมึก ${inputs.inkCoveragePct}% × ${inputs.colorCount} สี (รวมสูญเสีย ${appConfig.inkLossPct}%)`;
+
+      document.getElementById('kpiTotalCost').textContent = `${formatMoney(calc.totalCost)} บ.`;
+      document.getElementById('kpiCostUnitSub').textContent = `ต้นทุนเฉลี่ย ${calc.unitCost.toFixed(2)} บาท/ชิ้น`;
+
+      document.getElementById('kpiSellingPrice').textContent = `${formatMoney(calc.sellingPrice)} บ.`;
+      document.getElementById('kpiSellingWithVat').textContent = `รวม VAT ${appConfig.vatPct}% = ${formatMoney(calc.grandTotalWithVat)} บ.`;
+
+      document.getElementById('kpiUnitPrice').textContent = `${calc.unitSellingPrice.toFixed(2)} บ./ชิ้น`;
+      document.getElementById('kpiMarginSub').textContent = `บวกกำไรมาตรฐานขั้นต่ำ ${appConfig.marginPct}%`;
+
+      // Meta details
+      document.getElementById('metaPaperSize').textContent = calc.materialSpecText;
+      document.getElementById('metaPieceWithBleed').textContent = `${calc.effPieceW.toFixed(0)} × ${calc.effPieceL.toFixed(0)} มม. (รวมตัดตก ${appConfig.bleedInch} มม.)`;
+      document.getElementById('metaOrientation').textContent = calc.metaOrientationText;
+      document.getElementById('metaNetAndWaste').textContent = calc.netMaterialText;
+      document.getElementById('metaPressHours').textContent = `${calc.totalPressHours.toFixed(2)} ชม. (รวมตั้งเครื่อง ${appConfig.setupHours} ชม.)`;
+      document.getElementById('metaEnergyKwh').textContent = `${calc.energyKwh.toFixed(1)} kWh (${appConfig.machineKw} kW)`;
+
+      // Draw SVG Visualizer
+      drawSheetSvg(calc);
+
+      // Cost Breakdown Rows
+      const tbody = document.getElementById('breakdownTableBody');
+      const rows = [
+        {
+          title: calc.materialRowTitle,
+          formula: calc.materialRowFormula,
+          cost: calc.materialCost
+        },
+        {
+          title: '2. ค่าหมึกพิมพ์ผสมสีพิเศษและเฉด CMYK',
+          formula: `ปริมาณหมึกพิมพ์ ${calc.totalInkKg.toFixed(2)} กก. × ราคากิโลกรัมละ ${appConfig.inkPricePerKg.toLocaleString()} บ.`,
+          cost: calc.inkCost
+        },
+        {
+          title: '3. อุปกรณ์แม่พิมพ์เตรียมพิมพ์',
+          formula: calc.prepressLabel + ` = ${calc.prepressCost.toLocaleString()} บ.`,
+          cost: calc.prepressCost
+        },
+        {
+          title: '4. ' + calc.pressRunLabel,
+          formula: `ตั้งต้นแม่พิมพ์แรดรัน + ค่าใช้จ่ายผันแปรในการเดินเครื่องพิมพ์พิมพ์ผันตามปริมาณ`,
+          cost: calc.pressRunCost
+        },
+        {
+          title: '5. ค่าจ้างแรงงานฝ่ายช่างพิมพ์',
+          formula: `ชั่วโมงทำพิมพ์รวม ${calc.totalPressHours.toFixed(2)} ชม. × อัตราค่าจ้างเฉลี่ย ${appConfig.laborRatePerHour.toLocaleString()} บ./ชม.`,
+          cost: calc.laborCost
+        },
+        {
+          title: '6. พลังงานและระบบอบลมร้อนอุตสาหกรรม',
+          formula: `พลังงานไฟฟ้า ${calc.energyKwh.toFixed(1)} kWh × อัตราค่าไฟฟ้าโรงงาน ${appConfig.electricityRatePerKwh} บ./หน่วย`,
+          cost: calc.electricityCost
+        }
+      ];
+
+      calc.postPressDetails.forEach((pp, i) => {
+        rows.push({
+          title: `7.${i + 1} งานแปรรูปหลังพิมพ์: ${pp.name}`,
+          formula: pp.formulaText,
+          cost: pp.cost
+        });
       });
+
+      let html = '';
+      rows.forEach(r => {
+        const pct = calc.totalCost > 0 ? ((r.cost / calc.totalCost) * 100).toFixed(1) + '%' : '0%';
+        html += `
+          <tr>
+            <td><strong>${escapeHtml(r.title)}</strong></td>
+            <td style="color:var(--ink-secondary);font-size:13px;">${escapeHtml(r.formula)}</td>
+            <td class="num"><strong>${formatMoney(r.cost)}</strong></td>
+            <td class="num" style="color:var(--muted);">${pct}</td>
+          </tr>
+        `;
+      });
+
+      const profitAmount = calc.sellingPrice - calc.totalCost;
+      html += `
+        <tr style="background: #f8fafc; font-weight: 700;">
+          <td colspan="2">รวมต้นทุนฐานรากการผลิต (Total Base Cost)</td>
+          <td class="num">${formatMoney(calc.totalCost)}</td>
+          <td class="num">100.0%</td>
+        </tr>
+        <tr>
+          <td><strong>บวกอัตราส่วนกำไรขั้นต่ำ (Margin ${appConfig.marginPct}%)</strong></td>
+          <td style="color:var(--ink-secondary);font-size:13px;">จากยอดรวมต้นทุนเพื่อการลงทุนขยายกิจการ</td>
+          <td class="num" style="color:var(--success);">+${formatMoney(profitAmount)}</td>
+          <td class="num">-</td>
+        </tr>
+        <tr class="total-row">
+          <td colspan="2">ราคาประเมินจัดจำหน่ายสุทธิ (ก่อนคำนวณภาษีมูลค่าเพิ่ม)</td>
+          <td class="num">${formatMoney(calc.sellingPrice)}</td>
+          <td class="num">รวม VAT: ${formatMoney(calc.grandTotalWithVat)}</td>
+        </tr>
+      `;
+      tbody.innerHTML = html;
+
+      document.getElementById('agentExplanationBox').innerHTML = `<strong>💡 การอธิบายเชิงลึกจากระบบสมองกล:</strong> ${escapeHtml(calc.explanation)}`;
     }
 
     // Escape HTML Helper
