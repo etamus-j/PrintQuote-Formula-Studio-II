@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ระบบคำนวณราคางานพิมพ์และจัดการสูตร (AI Print Estimator & Admin Studio)</title>
+  <title>ระบบคำนวณราคางานพิมพ์ (AI Print Estimator Studio)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -56,7 +56,7 @@
       font-size: 15px;
     }
 
-    /* Header & Navigation */
+    /* Header */
     .app-header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -68,7 +68,7 @@
     .header-inner {
       max-width: 1280px;
       margin: 0 auto;
-      padding: var(--space-3) var(--space-6);
+      padding: var(--space-4) var(--space-6);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -109,42 +109,6 @@
       color: var(--muted);
     }
 
-    .nav-tabs {
-      display: flex;
-      gap: var(--space-2);
-      background: var(--surface-alt);
-      padding: 4px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-
-    .nav-tab {
-      font: inherit;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 8px 16px;
-      border-radius: 7px;
-      border: none;
-      background: transparent;
-      color: var(--ink-secondary);
-      cursor: pointer;
-      transition: all 0.15s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .nav-tab:hover {
-      color: var(--ink);
-      background: rgba(15, 23, 42, 0.04);
-    }
-
-    .nav-tab.active {
-      background: var(--brand);
-      color: #ffffff;
-      box-shadow: 0 1px 2px rgba(30, 64, 175, 0.25);
-    }
-
     /* Main Container */
     .container {
       max-width: 1280px;
@@ -152,35 +116,26 @@
       padding: var(--space-6);
     }
 
-    .view-section {
-      display: none;
-    }
-
-    .view-section.active {
-      display: block;
-    }
-
-    /* Notice Banner for Sample Defaults */
+    /* Notice Banner for Sheets Sync */
     .sample-banner {
-      background: var(--warning-soft);
-      border: 1px solid var(--warning-border);
-      color: var(--warning);
-      padding: 10px 16px;
-      border-radius: var(--radius-sm);
-      font-size: 13.5px;
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-border);
+      color: var(--brand);
+      padding: 12px 18px;
+      border-radius: var(--radius);
+      font-size: 14px;
       margin-bottom: var(--space-5);
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: var(--space-2);
+      gap: var(--space-3);
     }
 
     .sample-badge {
       display: inline-block;
-      background: #fef3c7;
-      border: 1px solid #f59e0b;
-      color: #92400e;
+      background: var(--brand);
+      color: #fff;
       font-size: 11.5px;
       font-weight: 700;
       padding: 2px 8px;
@@ -426,22 +381,6 @@
       color: var(--ink);
     }
 
-    .btn-danger-sm {
-      font: inherit;
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 6px;
-      border: 1px solid #fecaca;
-      background: var(--danger-soft);
-      color: var(--danger);
-      cursor: pointer;
-    }
-
-    .btn-danger-sm:hover {
-      background: #fee2e2;
-    }
-
     .btn-sm {
       font-size: 13px;
       padding: 6px 12px;
@@ -608,58 +547,6 @@
       border-top: 2px solid var(--brand-border);
     }
 
-    /* Admin Sections */
-    .admin-subnav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: var(--space-5);
-    }
-
-    .admin-pill {
-      font: inherit;
-      font-size: 13.5px;
-      font-weight: 600;
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--ink-secondary);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .admin-pill.active {
-      background: var(--ink);
-      color: #ffffff;
-      border-color: var(--ink);
-    }
-
-    .admin-panel {
-      display: none;
-    }
-
-    .admin-panel.active {
-      display: block;
-    }
-
-    .formula-box {
-      background: #0f172a;
-      color: #e2e8f0;
-      border-radius: var(--radius-sm);
-      padding: var(--space-4);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 13px;
-      line-height: 1.6;
-      overflow-x: auto;
-      white-space: pre-wrap;
-    }
-
-    .inline-input {
-      padding: 6px 8px !important;
-      font-size: 13.5px !important;
-    }
-
     .status-pill {
       display: inline-flex;
       align-items: center;
@@ -692,7 +579,7 @@
       margin-bottom: var(--space-4);
     }
   </style>
-<style data-link-removed-style>a[data-link-removed],a[href*="zPythonSafez"]:not([onclick]){pointer-events:none!important;cursor:default!important;opacity:.6}</style></head>
+</head>
 <body>
 
   <!-- Top Header -->
@@ -702,18 +589,12 @@
         <div class="brand-icon">SP</div>
         <div>
           <h1 class="brand-title">PrintQuote &amp; Formula Studio</h1>
-          <p class="brand-subtitle">ระบบคำนวณสเปกงานพิมพ์และตั้งค่าสูตร (Offset แผ่น &amp; Gravure ม้วน)</p>
+          <p class="brand-subtitle">ระบบคำนวณสเปกและประเมินราคางานพิมพ์อัจฉริยะ (Offset &amp; Gravure)</p>
         </div>
       </div>
-
-      <nav class="nav-tabs" aria-label="เมนูหลัก">
-        <button type="button" class="nav-tab active" id="tabEstimatorBtn" onclick="switchMainView('estimator')">
-          <span>🧮 หน้าคำนวณราคางานพิมพ์</span>
-        </button>
-        <button type="button" class="nav-tab" id="tabAdminBtn" onclick="switchMainView('admin')">
-          <span>⚙️ หน้าจอผู้ดูแลระบบ (ตั้งค่าสูตร/ราคา)</span>
-        </button>
-      </nav>
+      <div style="display: flex; gap: 8px;">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="syncAllGoogleSheets()" id="btnSyncAllHeader">🔄 ซิงค์ฐานข้อมูลชีตล่าสุด</button>
+      </div>
     </div>
   </header>
 
@@ -722,10 +603,13 @@
     <div id="sheetsSyncBanner" class="sample-banner" style="background: var(--brand-soft); border-color: var(--brand-border); color: var(--brand); font-weight: 500;">
       <div>
         <span class="sample-badge" style="background: var(--brand); color:#fff; border-color:var(--brand);">Google Sheets Connected</span>
-        เชื่อมต่อฐานข้อมูล Google Sheets ของโรงพิมพ์โดยตรงสำเร็จ พนักงานสามารถกดซิงค์ข้อมูลล่าสุดได้ในคลิกเดียว
+        เชื่อมต่อฐานข้อมูลราคาและค่าตั้งต้นจาก Google Sheets โรงพิมพ์เรียบร้อยแล้ว ทุกการแก้ไขบนชีตจะถูกดึงมาใช้โดยอัตโนมัติ
       </div>
       <button type="button" class="btn btn-primary btn-sm" onclick="syncAllGoogleSheets()" id="btnSyncAllBanner">🔄 ดึงข้อมูลจากชีตล่าสุด</button>
     </div>
+
+    <div id="googleSyncErrorBox" class="error-banner" style="margin-bottom: var(--space-5);"></div>
+    <div id="googleSyncSuccessBox" class="sample-banner" style="display: none; margin-bottom: var(--space-5); background: var(--success-soft); border-color: var(--success-border); color: var(--success);"></div>
 
     <!-- ==========================================
          VIEW 1: SALES ESTIMATOR (หน้าคำนวณราคางานพิมพ์)
@@ -813,7 +697,7 @@
             </div>
 
             <div class="form-group">
-              <label>ลักษณะงานหลังพิมพ์และค่าใช้จ่ายเพิ่มเติม <span class="label-hint">(ดึงรายการจากหน้าผู้ดูแล)</span></label>
+              <label>ลักษณะงานหลังพิมพ์และค่าใช้จ่ายเพิ่มเติม <span class="label-hint">(ดึงรายการสดจาก Google Sheets)</span></label>
               <div id="postPressCheckboxes" class="postpress-list"></div>
             </div>
 
@@ -822,7 +706,7 @@
               <div class="form-group" style="margin-bottom: 8px;">
                 <label for="engineMode">โหมดประมวลผลเบื้องหลัง (Calculation Agent Mode)</label>
                 <select id="engineMode" onchange="toggleApiKeyInput()">
-                  <option value="local" selected>⚡ คำนวณด้วย Agent Formula Engine ในระบบ (รวดเร็ว/แม่นยำ 100% ตามสูตรผู้ดูแล)</option>
+                  <option value="local" selected>⚡ คำนวณด้วย Agent Formula Engine ในระบบ (ดึงฐานข้อมูลชีตล่าสุดเรียลไทม์)</option>
                   <option value="gemini">🤖 ส่งให้ Gemini API คำนวณเบื้องหลังด้วย JSON Prompt (ต้องใส่ API Key)</option>
                 </select>
               </div>
@@ -833,7 +717,7 @@
             </div>
 
             <button type="submit" class="btn btn-primary btn-block" id="calcSubmitBtn">
-              ตกลง — คำนวณวัตถุดิบ หมึก ต้นทุน และราคาเสนอขาย
+              ตกลง — คำนวณต้นทุนและราคาเสนอขาย
             </button>
           </form>
         </div>
@@ -846,7 +730,7 @@
                 <h2 class="card-title" id="resultsTitle">2. ผลลัพธ์การคำนวณจาก Agent</h2>
                 <p class="card-desc" id="resultSubtitle">แสดงผลการใช้วัตถุดิบ ปริมาณหมึก โครงสร้างต้นทุน และราคาเสนอขาย</p>
               </div>
-              <span class="status-pill" id="engineStatusBadge">คำนวณตามสูตรปัจจุบัน</span>
+              <span class="status-pill" id="engineStatusBadge">ซิงค์จาก Google Sheets</span>
             </div>
 
             <!-- Headline KPIs -->
@@ -938,288 +822,6 @@
         </div>
       </div>
     </section>
-
-    <!-- ==========================================
-         VIEW 2: ADMIN STUDIO (หน้าจอผู้ดูแลระบบ)
-         ========================================== -->
-    <section id="viewAdmin" class="view-section">
-      
-      <!-- Login Card (Shown when not authenticated) -->
-      <div id="adminLoginCard" class="card" style="max-width: 450px; margin: 40px auto; padding: var(--space-6);">
-        <div style="text-align: center; margin-bottom: var(--space-4);">
-          <div style="width: 60px; height: 60px; border-radius: 50%; background: var(--brand-soft); color: var(--brand); display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 12px auto;">🔑</div>
-          <h2 class="card-title" style="font-size: 20px;">เข้าสู่ระบบผู้ดูแลระบบ (Admin Login)</h2>
-          <p class="card-desc">ส่วนควบคุมสูตรและราคากลางสำหรับพนักงานภายในเท่านั้น</p>
-        </div>
-        
-        <div id="loginErrorMsg" class="error-banner" style="display: none; margin-bottom: var(--space-3);">รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง</div>
-        
-        <form onsubmit="tryAdminLogin(event)">
-          <div class="form-group" style="margin-bottom: var(--space-4);">
-            <label for="adminPassword">กรอกรหัสผ่านผู้ดูแลระบบ (Password)</label>
-            <input type="password" id="adminPassword" placeholder="••••••••" required>
-            <span style="font-size: 12.5px; color: var(--muted); margin-top: 6px; display: block;">รหัสผ่านทดสอบเริ่มต้น: <strong style="color: var(--brand);">admin1234</strong></span>
-          </div>
-          <button type="submit" class="btn btn-primary btn-block">ยืนยันรหัสผ่านเพื่อเข้าใช้งาน</button>
-          <button type="button" class="btn btn-secondary btn-block" style="margin-top: var(--space-2);" onclick="switchMainView('estimator')">ย้อนกลับหน้าคำนวณ</button>
-        </form>
-      </div>
-
-      <!-- Main Admin Studio Content (Hidden by default) -->
-      <div id="adminStudioContent" style="display: none;">
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <h2 class="card-title">⚙️ หน้าจอผู้ดูแลระบบ: ตั้งค่าสูตร ราคาวัตถุดิบ ค่าแรง ค่าไฟ และงานหลังพิมพ์</h2>
-              <p class="card-desc">ทุกค่าที่ปรับเปลี่ยนในหน้านี้จะถูกนำไปใช้คำนวณในหน้าประเมินราคาและอัปเดตชุดคำสั่ง System Prompt ของ Agent ทันที</p>
-            </div>
-            <div style="display: flex; gap: 8px;">
-              <button type="button" class="btn btn-danger-sm btn-sm" onclick="logoutAdmin()" style="border: 1px solid var(--border-strong); background: #f8fafc; color: var(--ink-secondary);">🔒 ออกจากระบบ</button>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="resetAdminDefaults()">คืนค่าเริ่มต้นตัวอย่าง</button>
-              <button type="button" class="btn btn-primary btn-sm" onclick="saveAdminAndGoCalculate()">บันทึกและไปหน้าคำนวณ →</button>
-            </div>
-          </div>
-
-          <!-- Admin Category Sub-navigation -->
-          <div class="admin-subnav" role="tablist">
-            <button type="button" class="admin-pill active" id="pillFormulas" onclick="switchAdminTab('formulas')">1. สูตรการคำนวณ &amp; หมึกพิมพ์</button>
-            <button type="button" class="admin-pill" id="pillMaterials" onclick="switchAdminTab('materials')">2. รายการวัตถุดิบกระดาษ &amp; ม้วนฟิล์ม</button>
-            <button type="button" class="admin-pill" id="pillLaborEnergy" onclick="switchAdminTab('laborEnergy')">3. ค่าแรง ค่าไฟ &amp; เครื่องจักร</button>
-            <button type="button" class="admin-pill" id="pillPostPress" onclick="switchAdminTab('postPress')">4. ค่างานหลังพิมพ์ &amp; อื่นๆ</button>
-            <button type="button" class="admin-pill" id="pillPrompt" onclick="switchAdminTab('prompt')">5. โค้ดคำสั่ง AI Agent Prompt</button>
-          </div>
-
-          <!-- ADMIN PANEL 1: FORMULAS & INK -->
-          <div id="adminPanel_formulas" class="admin-panel active">
-            <h3 style="margin-top: 0; font-size: 16px;">ตั้งค่าสูตรการวางเลเอาต์ การเผื่อเสีย สูตรหมึกพิมพ์ และอัตรากำไร</h3>
-            
-            <h4 style="margin: var(--space-3) 0 var(--space-2) 0; color: var(--brand);">🔵 การตั้งค่าสูตรระบบ Offset (พิมพ์แผ่น)</h4>
-            <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px;">
-              <div class="form-group">
-                <label for="cfgBleed">ระยะเผื่อตัดตกรอบชิ้นงาน (มม.)</label>
-                <input type="number" id="cfgBleed" step="0.1" min="0" value="3.0" onchange="syncConfigFromInputs()">
-              </div>
-              <div class="form-group">
-                <label for="cfgGripper">ระยะขอบจับกระดาษ/Gripper Margin (มม.)</label>
-                <input type="number" id="cfgGripper" step="1" min="0" value="12" onchange="syncConfigFromInputs()">
-              </div>
-              <div class="form-group">
-                <label for="cfgSetupWaste">กระดาษเผื่อเสียตั้งเครื่องพื้นฐาน (แผ่นใหญ่)</label>
-                <input type="number" id="cfgSetupWaste" step="10" min="0" value="150" onchange="syncConfigFromInputs()">
-              </div>
-              <div class="form-group">
-                <label for="cfgWastePerColor">กระดาษเผื่อเสียเพิ่มต่อสีที่พิมพ์ (แผ่น/สี)</label>
-                <input type="number" id="cfgWastePerColor" step="5" min="0" value="25" onchange="syncConfigFromInputs()">
-              </div>
-              <div class="form-group">
-                <label for="cfgRunWastePct">เปอร์เซ็นต์เผื่อเสียระหว่างเดินเครื่อง (%)</label>
-                <input type="number" id="cfgRunWastePct" step="0.5" min="0" value="3.0" onchange="syncConfigFromInputs()">
-              </div>
-            </div>
-
-            <h4 style="margin: var(--space-4) 0 var(--space-2) 0; color: var(--brand);">🌀 การตั้งค่าสูตรระบบ Gravure (พิมพ์ม้วน)</h4>
-            <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px;">
-              <div class="form-group">
-                <label for="cfgGravureEngraveCost">ค่าทำแม่พิมพ์บล็อกเหล็กแกะลาย ต่อสี (บาท/กระบอก)</label>
-                <input type="number" id="cfgGravureEngraveCost" step="500" min="0" value="5000" onchange="syncConfigFromInputs()">
-              </div>
-              <div class="form-group">
-                <label for="cfgGravureSetupWaste">ม้วนฟิล์มเผื่อเสียตั้งเครื่องเริ่มต้น (เมตร)</label>
-                <input type="number" id="cfgGravureSetupWaste" step="50" min="0" value="200" onchange="syncConfigFromInputs()">
-              </div>
-              <div class="form-group">
-                <label for="cfgGravureWastePerColor">ม้วนฟิล์มเผื่อเสียเพิ่มต่อสีที่พิมพ์ (เมตร/สี)</label>
-                <input type="number" id="cfgGravureWastePerColor" step="10" min="0" value="50" onchange="syncConfigFromInputs()">
-              </div>
-              <div class="form-group">
-                <label for="cfgGravureRunWastePct">เปอร์เซ็นต์ฟิล์มเผื่อเสียระหว่างเดินเครื่อง (%)</label>
-                <input type="number" id="cfgGravureRunWastePct" step="0.5" min="0" value="4.0" onchange="syncConfigFromInputs()">
-              </div>
-              <div class="form-group">
-                <label for="cfgGravurePressSpeed">ความเร็วเครื่องพิมพ์กราเวียร์ (เมตร / นาที)</label>
-                <input type="number" id="cfgGravurePressSpeed" step="10" min="20" value="120" onchange="syncConfigFromInputs()">
-              </div>
-            </div>
-
-            <h4 style="margin: var(--space-4) 0 var(--space-2) 0; color: var(--brand);">🟢 การตั้งค่าสูตรหมึกพิมพ์ ทั่วไป</h4>
-            <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px;">
-              <div class="form-group">
-                <label for="cfgInkFactor">อัตราการใช้หมึก (กรัม ต่อ 1 ตารางเมตร ที่ถม 100% ต่อสี)</label>
-                <input type="number" id="cfgInkFactor" step="0.1" min="0.1" value="1.8" onchange="syncConfigFromInputs()">
-              </div>
-              <div class="form-group">
-                <label for="cfgInkLossPct">เผื่อหมึกสูญเสียในระบบและลูกกลิ้ง (%)</label>
-                <input type="number" id="cfgInkLossPct" step="1" min="0" value="15" onchange="syncConfigFromInputs()">
-              </div>
-              <div class="form-group">
-                <label for="cfgInkPriceOffset">ราคาหมึกพิมพ์ Offset เฉลี่ย (บาท/กก.)</label>
-                <input type="number" id="cfgInkPriceOffset" step="10" min="0" value="350" onchange="syncConfigFromInputs()">
-              </div>
-              <div class="form-group">
-                <label for="cfgInkPriceGravure">ราคาหมึกพิมพ์ Gravure เฉลี่ย (บาท/กก.)</label>
-                <input type="number" id="cfgInkPriceGravure" step="10" min="0" value="280" onchange="syncConfigFromInputs()">
-              </div>
-              <div class="form-group" style="grid-column: span 2;">
-                <label for="cfgMarginPct">อัตรากำไรมาตรฐาน / Markup Margin (%)</label>
-                <input type="number" id="cfgMarginPct" step="1" min="0" value="30" onchange="syncConfigFromInputs()">
-              </div>
-              <div class="form-group">
-                <label for="cfgVatPct">อัตราภาษีมูลค่าเพิ่ม VAT (%)</label>
-                <input type="number" id="cfgVatPct" step="1" min="0" value="7" onchange="syncConfigFromInputs()">
-              </div>
-            </div>
-          </div>
-
-          <!-- ADMIN PANEL 2: RAW MATERIALS (PAPER & ROLL MATERIALS + GOOGLE SHEETS) -->
-          <div id="adminPanel_materials" class="admin-panel">
-            
-            <!-- Google Sheets Configuration -->
-            <div class="card" style="background: var(--brand-soft); border: 1px solid var(--brand-border); margin-bottom: var(--space-5); padding: var(--space-4);">
-              <h4 style="margin: 0 0 var(--space-2) 0; color: var(--brand); display: flex; align-items: center; gap: 8px;">
-                📥 ซิงค์ฐานข้อมูลทั้งหมดจาก Google Sheets ของโรงพิมพ์
-              </h4>
-              <p style="margin: 0 0 var(--space-3) 0; font-size: 13.5px; color: var(--ink-secondary);">
-                ระบบตรวจพบและตั้งค่าผูกกับ Google Sheets ของคุณเรียบร้อยแล้ว ทุกครั้งที่แก้ไขราคาในชีต เพียงกดปุ่มซิงค์ด้านล่างเพื่ออัปโหลดราคากระดาษ ฟิล์มม้วน ค่าแรง ค่าไฟ และค่างานหลังพิมพ์ทั้งหมดพร้อมกันทันที
-              </p>
-              
-              <div id="googleSyncErrorBox" class="error-banner" style="display: none; margin-bottom: var(--space-3);"></div>
-              <div id="googleSyncSuccessBox" class="sample-banner" style="display: none; margin-bottom: var(--space-3); background: var(--success-soft); border-color: var(--success-border); color: var(--success);"></div>
-              
-              <div class="form-grid" style="grid-template-columns: 1fr; gap: var(--space-3); margin-bottom: 14px;">
-                <div class="form-group" style="margin-bottom: 0;">
-                  <label for="googleSheetIdInput">ลิงก์ Google Sheets หลักของคุณ</label>
-                  <input type="text" id="googleSheetIdInput" value="https://docs.google.com/spreadsheets/d/1Ehc5FpIfvSB-Fauwq3AHwf6Q66AjgN-rkqERI0Q2GA8/edit" readonly style="background: #e2e8f0; cursor: not-allowed; font-weight: 500;">
-                </div>
-              </div>
-              
-              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-                <span style="font-size: 12.5px; color: var(--muted);">
-                  *แผ่นงานที่เชื่อมต่อ: <code>papers</code>, <code>rollMaterials</code>, <code>post_press_costs</code>, <code>config_labor_energy</code>
-                </span>
-                <button type="button" class="btn btn-primary" id="btnSyncAllGoogle" onclick="syncAllGoogleSheets()" style="padding: 8px 20px;">
-                  🔄 ซิงค์ฐานข้อมูลราคาทั้งหมดทันที (Full Sync)
-                </button>
-              </div>
-            </div>
-            
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
-              <h4 style="margin: 0; color: var(--brand);">🔵 ฐานข้อมูลราคากระดาษแผ่นใหญ่ (ระบบ Offset)</h4>
-              <button type="button" class="btn btn-primary btn-sm" onclick="addPaperRow()">+ เพิ่มรายการกระดาษ Offset</button>
-            </div>
-            <div class="table-wrap" style="margin-bottom: var(--space-5);">
-              <table>
-                <thead>
-                  <tr>
-                    <th>ชื่อวัตถุดิบกระดาษ / แกรม</th>
-                    <th style="width: 130px;">กว้างแผ่นใหญ่ (มม.)</th>
-                    <th style="width: 130px;">ยาวแผ่นใหญ่ (มม.)</th>
-                    <th style="width: 150px;">ราคาต่อรีม (บาท)</th>
-                    <th style="width: 130px;">จำนวนแผ่น/รีม</th>
-                    <th class="num" style="width: 120px;">เฉลี่ยบาท/แผ่น</th>
-                    <th style="width: 80px;">จัดการ</th>
-                  </tr>
-                </thead>
-                <tbody id="adminPaperTableBody"></tbody>
-              </table>
-            </div>
-
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
-              <h4 style="margin: 0; color: var(--brand);">🌀 ฐานข้อมูลราคาฟิล์มและกระดาษแบบม้วน (ระบบ Gravure)</h4>
-              <button type="button" class="btn btn-primary btn-sm" onclick="addRollMaterialRow()">+ เพิ่มรายการฟิล์ม/ม้วน Gravure</button>
-            </div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>ชื่อวัสดุแบบม้วน / ไมครอน / แกรม</th>
-                    <th style="width: 150px;">หน้ากว้างม้วน (มม.)</th>
-                    <th style="width: 150px;">น้ำหนักวัสดุ (GSM - g/m²)</th>
-                    <th style="width: 180px;">ราคาวัตถุดิบต่อกิโลกรัม (บาท)</th>
-                    <th class="num" style="width: 120px;">เฉลี่ยบาท/ตร.ม.</th>
-                    <th style="width: 80px;">จัดการ</th>
-                  </tr>
-                </thead>
-                <tbody id="adminRollTableBody"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- ADMIN PANEL 3: LABOR, ELECTRICITY & PRESS -->
-          <div id="adminPanel_laborEnergy" class="admin-panel">
-            <h3 style="margin-top: 0; font-size: 16px;">ตั้งค่าค่าเตรียมพิมพ์ ค่าแรงช่างพิมพ์ ค่าไฟฟ้า และพารามิเตอร์เครื่องจักร</h3>
-            <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px;">
-              <div class="form-group">
-                <label for="cfgPlateCost">ค่าแม่พิมพ์เพลต ต่อสี (บาท/สี - ระบบ Offset)</label>
-                <input type="number" id="cfgPlateCost" step="10" min="0" value="350" onchange="syncConfigFromInputs()">
-              </div>
-              <div class="form-group">
-                <label for="cfgMakeReadyCost">ค่าตั้งเครื่องเตรียมพิมพ์ Make-Ready (บาท - ระบบ Offset)</label>
-                <input type="number" id="cfgMakeReadyCost" step="50" min="0" value="1500" onchange="syncConfigFromInputs()">
-              </div>
-              <div class="form-group">
-                <label for="cfgPressRunPerSheetColor">ค่าเสื่อม/ค่าวิ่งพิมพ์แผ่น ต่อแผ่นสี (บาท - ระบบ Offset)</label>
-                <input type="number" id="cfgPressRunPerSheetColor" step="0.01" min="0" value="0.12" onchange="syncConfigFromInputs()">
-              </div>
-              <div class="form-group">
-                <label for="cfgPressSpeed">ความเร็วพิมพ์แผ่นเฉลี่ย (แผ่นใหญ่/ชม. - ระบบ Offset)</label>
-                <input type="number" id="cfgPressSpeed" step="100" min="500" value="6000" onchange="syncConfigFromInputs()">
-              </div>
-              <div class="form-group">
-                <label for="cfgSetupHours">เวลาเตรียมตั้งเครื่องเฉลี่ยต่อสเปก (ชั่วโมง / งาน)</label>
-                <input type="number" id="cfgSetupHours" step="0.25" min="0" value="1.0" onchange="syncConfigFromInputs()">
-              </div>
-              <div class="form-group">
-                <label for="cfgLaborRatePerHour">ค่าแรงช่างพิมพ์และผู้ช่วยรวมกัน (บาท / ชั่วโมง)</label>
-                <input type="number" id="cfgLaborRatePerHour" step="10" min="0" value="450" onchange="syncConfigFromInputs()">
-              </div>
-              <div class="form-group">
-                <label for="cfgMachineKw">กำลังไฟฟ้าของเครื่องจักรและพัดลมลมร้อน (kW)</label>
-                <input type="number" id="cfgMachineKw" step="1" min="1" value="28" onchange="syncConfigFromInputs()">
-              </div>
-              <div class="form-group">
-                <label for="cfgElectricityRate">ค่าไฟฟ้าของโรงพิมพ์เฉลี่ย (บาท / หน่วย kWh)</label>
-                <input type="number" id="cfgElectricityRate" step="0.1" min="0" value="4.5" onchange="syncConfigFromInputs()">
-              </div>
-            </div>
-          </div>
-
-          <!-- ADMIN PANEL 4: POST-PRESS & OTHERS -->
-          <div id="adminPanel_postPress" class="admin-panel">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
-              <h3 style="margin: 0; font-size: 16px;">ตารางค่างานหลังพิมพ์และค่าใช้จ่ายอื่นๆ</h3>
-              <button type="button" class="btn btn-primary btn-sm" onclick="addPostPressRow()">+ เพิ่มรายการหลังพิมพ์/อื่นๆ</button>
-            </div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>ชื่อรายการงานหลังพิมพ์ / ค่าใช้จ่ายอื่นๆ</th>
-                    <th style="width: 210px;">รูปแบบการคิดราคา</th>
-                    <th style="width: 140px;">ค่าบล็อก/ค่าตั้งต้น (บาท)</th>
-                    <th style="width: 140px;">ราคาต่อหน่วย (บาท)</th>
-                    <th style="width: 110px;">เลือกเริ่มต้น</th>
-                    <th style="width: 80px;">จัดการ</th>
-                  </tr>
-                </thead>
-                <tbody id="adminPostPressTableBody"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- ADMIN PANEL 5: GENERATED AI AGENT PROMPT -->
-          <div id="adminPanel_prompt" class="admin-panel">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
-              <div>
-                <h3 style="margin: 0; font-size: 16px;">ชุดคำสั่ง System Prompt ที่อัปเดตระบบ Offset &amp; Gravure อัตโนมัติ</h3>
-                <p class="card-desc">คัดลอกส่วนนี้ไปตั้งค่าบทบาทสมองกลใน Coze หรือเชื่อมต่อกับ Gemini API โดยตรง</p>
-              </div>
-              <button type="button" class="btn btn-secondary btn-sm" id="copyPromptBtn" onclick="copyGeneratedPrompt()">📋 คัดลอก Prompt</button>
-            </div>
-            <div id="generatedPromptPre" class="formula-box"></div>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <script>
@@ -1296,7 +898,6 @@
     }
 
     let appConfig = getInitialConfig();
-    let isAdminAuthenticated = false;
 
     // Try loading saved state
     try {
@@ -1379,359 +980,6 @@
         appConfig.inkPricePerKg = cache['ink_price_gravure'] !== undefined ? cache['ink_price_gravure'] : appConfig.inkPriceGravure;
       }
       appConfig.electricityRatePerKwh = cache['electricity_rate'] !== undefined ? cache['electricity_rate'] : 4.5;
-    }
-
-    // =========================================================
-    // 2. NAVIGATION & TAB SWITCHING
-    // =========================================================
-    function switchMainView(viewName) {
-      const isEstimator = viewName === 'estimator';
-      document.getElementById('viewEstimator').classList.toggle('active', isEstimator);
-      document.getElementById('viewAdmin').classList.toggle('active', !isEstimator);
-      document.getElementById('tabEstimatorBtn').classList.toggle('active', isEstimator);
-      document.getElementById('tabAdminBtn').classList.toggle('active', !isEstimator);
-
-      if (isEstimator) {
-        renderEstimatorPaperOptions();
-        renderEstimatorPostPressOptions();
-        runCalculation();
-      } else {
-        if (!isAdminAuthenticated) {
-          document.getElementById('adminLoginCard').style.display = 'block';
-          document.getElementById('adminStudioContent').style.display = 'none';
-          document.getElementById('loginErrorMsg').style.display = 'none';
-        } else {
-          document.getElementById('adminLoginCard').style.display = 'none';
-          document.getElementById('adminStudioContent').style.display = 'block';
-          populateAdminInputs();
-          renderAdminPaperTable();
-          renderAdminRollMaterialTable();
-          renderAdminPostPressTable();
-          updateGeneratedPromptView();
-        }
-      }
-    }
-
-    function switchAdminTab(tabKey) {
-      const tabs = ['formulas', 'materials', 'laborEnergy', 'postPress', 'prompt'];
-      const pillMap = {
-        formulas: 'pillFormulas',
-        materials: 'pillMaterials',
-        laborEnergy: 'pillLaborEnergy',
-        postPress: 'pillPostPress',
-        prompt: 'pillPrompt'
-      };
-      tabs.forEach(k => {
-        document.getElementById('adminPanel_' + k).classList.toggle('active', k === tabKey);
-        document.getElementById(pillMap[k]).classList.toggle('active', k === tabKey);
-      });
-      if (tabKey === 'prompt') {
-        updateGeneratedPromptView();
-      }
-    }
-
-    function toggleApiKeyInput() {
-      const mode = document.getElementById('engineMode').value;
-      document.getElementById('geminiApiGroup').style.display = mode === 'gemini' ? 'block' : 'none';
-    }
-
-    function tryAdminLogin(e) {
-      if (e) e.preventDefault();
-      const passwordInput = document.getElementById('adminPassword').value;
-      const errorMsg = document.getElementById('loginErrorMsg');
-      
-      if (passwordInput === 'admin1234') {
-        errorMsg.style.display = 'none';
-        document.getElementById('adminLoginCard').style.display = 'none';
-        document.getElementById('adminStudioContent').style.display = 'block';
-        isAdminAuthenticated = true;
-        document.getElementById('adminPassword').value = '';
-        
-        populateAdminInputs();
-        renderAdminPaperTable();
-        renderAdminRollMaterialTable();
-        renderAdminPostPressTable();
-        updateGeneratedPromptView();
-      } else {
-        errorMsg.style.display = 'block';
-      }
-    }
-
-    function logoutAdmin() {
-      isAdminAuthenticated = false;
-      document.getElementById('adminLoginCard').style.display = 'block';
-      document.getElementById('adminStudioContent').style.display = 'none';
-      document.getElementById('loginErrorMsg').style.display = 'none';
-    }
-
-    // =========================================================
-    // 3. RENDER ADMIN TABLES & INPUTS
-    // =========================================================
-    function populateAdminInputs() {
-      // Offset formula fields
-      document.getElementById('cfgBleed').value = appConfig.bleedInch;
-      document.getElementById('cfgGripper').value = appConfig.gripperInch;
-      document.getElementById('cfgSetupWaste').value = appConfig.setupWasteSheets;
-      document.getElementById('cfgWastePerColor').value = appConfig.wastePerColor;
-      document.getElementById('cfgRunWastePct').value = appConfig.runWastePct;
-
-      // Gravure formula fields
-      document.getElementById('cfgGravureEngraveCost').value = appConfig.gravureEngraveCostPerColor;
-      document.getElementById('cfgGravureSetupWaste').value = appConfig.gravureSetupWasteMeters;
-      document.getElementById('cfgGravureWastePerColor').value = appConfig.gravureWastePerColorMeters;
-      document.getElementById('cfgGravureRunWastePct').value = appConfig.gravureRunWastePct;
-      document.getElementById('cfgGravurePressSpeed').value = appConfig.gravureSpeedMpm;
-
-      // Ink and common fields
-      document.getElementById('cfgInkFactor').value = appConfig.inkGramPer1000SqIn;
-      document.getElementById('cfgInkLossPct').value = appConfig.inkLossPct;
-      document.getElementById('cfgInkPriceOffset').value = appConfig.inkPriceOffset;
-      document.getElementById('cfgInkPriceGravure').value = appConfig.inkPriceGravure;
-      document.getElementById('cfgMarginPct').value = appConfig.marginPct;
-      document.getElementById('cfgVatPct').value = appConfig.vatPct;
-
-      // Labor and machinery
-      document.getElementById('cfgPlateCost').value = appConfig.plateCostPerColor;
-      document.getElementById('cfgMakeReadyCost').value = appConfig.makeReadyCost;
-      document.getElementById('cfgPressRunPerSheetColor').value = appConfig.pressRunPerSheetColor;
-      document.getElementById('cfgPressSpeed').value = appConfig.pressSpeedPerHour;
-      document.getElementById('cfgSetupHours').value = appConfig.setupHours;
-      document.getElementById('cfgLaborRatePerHour').value = appConfig.laborRatePerHour;
-      document.getElementById('cfgMachineKw').value = appConfig.machineKw;
-      document.getElementById('cfgElectricityRate').value = appConfig.electricityRatePerKwh;
-    }
-
-    function syncConfigFromInputs() {
-      // Offset formula parameters
-      appConfig.bleedInch = Math.max(0, parseFloat(document.getElementById('cfgBleed').value) || 0);
-      appConfig.gripperInch = Math.max(0, parseFloat(document.getElementById('cfgGripper').value) || 0);
-      appConfig.setupWasteSheets = Math.max(0, parseInt(document.getElementById('cfgSetupWaste').value, 10) || 0);
-      appConfig.wastePerColor = Math.max(0, parseInt(document.getElementById('cfgWastePerColor').value, 10) || 0);
-      appConfig.runWastePct = Math.max(0, parseFloat(document.getElementById('cfgRunWastePct').value) || 0);
-
-      // Gravure formula parameters
-      appConfig.gravureEngraveCostPerColor = Math.max(0, parseFloat(document.getElementById('cfgGravureEngraveCost').value) || 0);
-      appConfig.gravureSetupWasteMeters = Math.max(0, parseFloat(document.getElementById('cfgGravureSetupWaste').value) || 0);
-      appConfig.gravureWastePerColorMeters = Math.max(0, parseFloat(document.getElementById('cfgGravureWastePerColor').value) || 0);
-      appConfig.gravureRunWastePct = Math.max(0, parseFloat(document.getElementById('cfgGravureRunWastePct').value) || 0);
-      appConfig.gravureSpeedMpm = Math.max(10, parseFloat(document.getElementById('cfgGravurePressSpeed').value) || 120);
-
-      // Ink & margin
-      appConfig.inkGramPer1000SqIn = Math.max(0.05, parseFloat(document.getElementById('cfgInkFactor').value) || 1.8);
-      appConfig.inkLossPct = Math.max(0, parseFloat(document.getElementById('cfgInkLossPct').value) || 0);
-      appConfig.inkPriceOffset = Math.max(0, parseFloat(document.getElementById('cfgInkPriceOffset').value) || 350);
-      appConfig.inkPriceGravure = Math.max(0, parseFloat(document.getElementById('cfgInkPriceGravure').value) || 280);
-      appConfig.marginPct = Math.max(0, parseFloat(document.getElementById('cfgMarginPct').value) || 0);
-      appConfig.vatPct = Math.max(0, parseFloat(document.getElementById('cfgVatPct').value) || 0);
-
-      // Machinery
-      appConfig.plateCostPerColor = Math.max(0, parseFloat(document.getElementById('cfgPlateCost').value) || 0);
-      appConfig.makeReadyCost = Math.max(0, parseFloat(document.getElementById('cfgMakeReadyCost').value) || 0);
-      appConfig.pressRunPerSheetColor = Math.max(0, parseFloat(document.getElementById('cfgPressRunPerSheetColor').value) || 0);
-      appConfig.pressSpeedPerHour = Math.max(100, parseFloat(document.getElementById('cfgPressSpeed').value) || 6000);
-      appConfig.setupHours = Math.max(0, parseFloat(document.getElementById('cfgSetupHours').value) || 0);
-      appConfig.laborRatePerHour = Math.max(0, parseFloat(document.getElementById('cfgLaborRatePerHour').value) || 0);
-      appConfig.machineKw = Math.max(0, parseFloat(document.getElementById('cfgMachineKw').value) || 0);
-      appConfig.electricityRatePerKwh = Math.max(0, parseFloat(document.getElementById('cfgElectricityRate').value) || 0);
-
-      persistConfig();
-      updateGeneratedPromptView();
-    }
-
-    // Render Admin Paper (Offset) List
-    function renderAdminPaperTable() {
-      const tbody = document.getElementById('adminPaperTableBody');
-      tbody.innerHTML = '';
-      appConfig.papers.forEach((p, idx) => {
-        const sheetPrice = p.sheetsPerReam > 0 ? (p.pricePerReam / p.sheetsPerReam) : 0;
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td><input type="text" class="inline-input" value="${escapeHtml(p.name)}" onchange="updatePaperField(${idx}, 'name', this.value)"></td>
-          <td><input type="number" class="inline-input" step="5" min="50" value="${p.width}" onchange="updatePaperField(${idx}, 'width', this.value)"></td>
-          <td><input type="number" class="inline-input" step="5" min="50" value="${p.length}" onchange="updatePaperField(${idx}, 'length', this.value)"></td>
-          <td><input type="number" class="inline-input" step="50" min="0" value="${p.pricePerReam}" onchange="updatePaperField(${idx}, 'pricePerReam', this.value)"></td>
-          <td><input type="number" class="inline-input" step="10" min="1" value="${p.sheetsPerReam}" onchange="updatePaperField(${idx}, 'sheetsPerReam', this.value)"></td>
-          <td class="num"><strong>${sheetPrice.toFixed(2)}</strong> บ.</td>
-          <td>
-            ${appConfig.papers.length > 1 ? `<button type="button" class="btn-danger-sm" onclick="removePaperRow(${idx})">ลบ</button>` : '-'}
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
-
-    // Render Admin Roll Material (Gravure) List
-    function renderAdminRollMaterialTable() {
-      const tbody = document.getElementById('adminRollTableBody');
-      tbody.innerHTML = '';
-      appConfig.rollMaterials.forEach((r, idx) => {
-        const widthMeters = r.width / 1000;
-        const weightPerSqMeterKg = r.gsm / 1000;
-        const costPerSqMeter = r.pricePerKg * weightPerSqMeterKg;
-
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td><input type="text" class="inline-input" value="${escapeHtml(r.name)}" onchange="updateRollField(${idx}, 'name', this.value)"></td>
-          <td><input type="number" class="inline-input" step="10" min="100" value="${r.width}" onchange="updateRollField(${idx}, 'width', this.value)"></td>
-          <td><input type="number" class="inline-input" step="1" min="1" value="${r.gsm}" onchange="updateRollField(${idx}, 'gsm', this.value)"></td>
-          <td><input type="number" class="inline-input" step="5" min="0" value="${r.pricePerKg}" onchange="updateRollField(${idx}, 'pricePerKg', this.value)"></td>
-          <td class="num"><strong>${costPerSqMeter.toFixed(2)}</strong> บ.</td>
-          <td>
-            ${appConfig.rollMaterials.length > 1 ? `<button type="button" class="btn-danger-sm" onclick="removeRollMaterialRow(${idx})">ลบ</button>` : '-'}
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
-
-    function updateRollField(idx, field, val) {
-      if (!appConfig.rollMaterials[idx]) return;
-      if (field === 'name') {
-        appConfig.rollMaterials[idx].name = val.trim() || 'ม้วนวัสดุไม่ระบุชื่อ';
-      } else {
-        appConfig.rollMaterials[idx][field] = Math.max(0.1, parseFloat(val) || 0);
-      }
-      persistConfig();
-      renderAdminRollMaterialTable();
-      updateGeneratedPromptView();
-    }
-
-    function addRollMaterialRow() {
-      const newId = 'r_' + Date.now();
-      appConfig.rollMaterials.push({
-        id: newId,
-        name: 'ฟิล์มชนิดใหม่ 20 micron (หน้ากว้าง 762 มม.)',
-        width: 762,
-        pricePerKg: 130,
-        gsm: 20
-      });
-      persistConfig();
-      renderAdminRollMaterialTable();
-      updateGeneratedPromptView();
-    }
-
-    function removeRollMaterialRow(idx) {
-      if (appConfig.rollMaterials.length <= 1) return;
-      appConfig.rollMaterials.splice(idx, 1);
-      persistConfig();
-      renderAdminRollMaterialTable();
-      updateGeneratedPromptView();
-    }
-
-    function renderAdminPostPressTable() {
-      const tbody = document.getElementById('adminPostPressTableBody');
-      tbody.innerHTML = '';
-      appConfig.postPressItems.forEach((item, idx) => {
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td><input type="text" class="inline-input" value="${escapeHtml(item.name)}" onchange="updatePostPressField(${idx}, 'name', this.value)"></td>
-          <td>
-            <select class="inline-input" onchange="updatePostPressField(${idx}, 'unitType', this.value)">
-              <option value="per_sqin_sheet" ${item.unitType === 'per_sqin_sheet' ? 'selected' : ''}>ตั้งต้น + ต่อตารางเมตรแผ่นพิมพ์</option>
-              <option value="setup_plus_piece" ${item.unitType === 'setup_plus_piece' ? 'selected' : ''}>ตั้งต้น + ต่อชิ้นงานผลิต</option>
-              <option value="per_sheet" ${item.unitType === 'per_sheet' ? 'selected' : ''}>ตั้งต้น + ต่อแผ่นพิมพ์ใหญ่</option>
-              <option value="flat_fee" ${item.unitType === 'flat_fee' ? 'selected' : ''}>เหมาจ่ายคงที่ (บาท)</option>
-            </select>
-          </td>
-          <td><input type="number" class="inline-input" step="50" min="0" value="${item.setupCost}" onchange="updatePostPressField(${idx}, 'setupCost', this.value)"></td>
-          <td><input type="number" class="inline-input" step="0.01" min="0" value="${item.unitRate}" onchange="updatePostPressField(${idx}, 'unitRate', this.value)"></td>
-          <td style="text-align: center;">
-            <input type="checkbox" style="width:17px;height:17px;accent-color:var(--brand);" ${item.checkedByDefault ? 'checked' : ''} onchange="updatePostPressField(${idx}, 'checkedByDefault', this.checked)">
-          </td>
-          <td>
-            <button type="button" class="btn-danger-sm" onclick="removePostPressRow(${idx})">ลบ</button>
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
-
-    function updatePostPressField(idx, field, val) {
-      if (!appConfig.postPressItems[idx]) return;
-      if (field === 'name') {
-        appConfig.postPressItems[idx].name = val.trim() || 'งานหลังพิมพ์';
-      } else if (field === 'unitType') {
-        appConfig.postPressItems[idx].unitType = val;
-      } else if (field === 'checkedByDefault') {
-        appConfig.postPressItems[idx].checkedByDefault = Boolean(val);
-      } else {
-        appConfig.postPressItems[idx][field] = Math.max(0, parseFloat(val) || 0);
-      }
-      persistConfig();
-      renderAdminPostPressTable();
-      updateGeneratedPromptView();
-    }
-
-    function addPostPressRow() {
-      const newId = 'pp_' + Date.now();
-      appConfig.postPressItems.push({
-        id: newId,
-        name: 'รายการหลังพิมพ์/อื่นๆ ใหม่',
-        unitType: 'setup_plus_piece',
-        setupCost: 500,
-        unitRate: 0.20,
-        checkedByDefault: false
-      });
-      persistConfig();
-      renderAdminPostPressTable();
-      updateGeneratedPromptView();
-    }
-
-    function removePostPressRow(idx) {
-      appConfig.postPressItems.splice(idx, 1);
-      persistConfig();
-      renderAdminPostPressTable();
-      updateGeneratedPromptView();
-    }
-
-    function resetAdminDefaults() {
-      appConfig = getInitialConfig();
-      persistConfig();
-      populateAdminInputs();
-      renderAdminPaperTable();
-      renderAdminRollMaterialTable();
-      renderAdminPostPressTable();
-      updateGeneratedPromptView();
-    }
-
-    function saveAdminAndGoCalculate() {
-      syncConfigFromInputs();
-      switchMainView('estimator');
-    }
-
-    function updatePaperField(idx, field, val) {
-      if (!appConfig.papers[idx]) return;
-      if (field === 'name') {
-        appConfig.papers[idx].name = val.trim() || 'กระดาษไม่ระบุชื่อ';
-      } else {
-        appConfig.papers[idx][field] = Math.max(0.1, parseFloat(val) || 0);
-      }
-      persistConfig();
-      renderAdminPaperTable();
-      updateGeneratedPromptView();
-    }
-
-    function addPaperRow() {
-      const newId = 'p_' + Date.now();
-      appConfig.papers.push({
-        id: newId,
-        name: 'กระดาษใหม่ (ระบุขนาดและแกรม)',
-        width: 635,
-        length: 889,
-        pricePerReam: 4000,
-        sheetsPerReam: 500
-      });
-      persistConfig();
-      renderAdminPaperTable();
-      updateGeneratedPromptView();
-    }
-
-    function removePaperRow(idx) {
-      if (appConfig.papers.length <= 1) return;
-      appConfig.papers.splice(idx, 1);
-      persistConfig();
-      renderAdminPaperTable();
-      updateGeneratedPromptView();
     }
 
     // =========================================================
@@ -2071,200 +1319,6 @@
       };
     }
 
-    async function runCalculation(e) {
-      if (e) e.preventDefault();
-      const errBox = document.getElementById('calcErrorBox');
-      errBox.style.display = 'none';
-
-      const selectedPostPressIds = [];
-      document.querySelectorAll('#postPressCheckboxes input[type="checkbox"]:checked').forEach(cb => {
-        selectedPostPressIds.push(cb.value);
-      });
-
-      const inputs = {
-        jobName: document.getElementById('jobName').value.trim() || 'งานพิมพ์และบรรจุภัณฑ์',
-        pieceWidth: parseFloat(document.getElementById('pieceWidth').value) || 0,
-        pieceLength: parseFloat(document.getElementById('pieceLength').value) || 0,
-        cylinderCircum: parseFloat(document.getElementById('cylinderCircum').value) || 550,
-        gravureMargin: parseFloat(document.getElementById('gravureMargin').value) || 12,
-        orderQty: Math.max(1, parseInt(document.getElementById('orderQty').value, 10) || 1000),
-        colorCount: parseInt(document.getElementById('colorCount').value, 10) || 4,
-        materialId: document.getElementById('materialSelect').value,
-        inkCoveragePct: Math.min(100, Math.max(1, parseFloat(document.getElementById('inkCoveragePct').value) || 35)),
-        selectedPostPressIds
-      };
-
-      let calc;
-      if (appConfig.printSystem === 'offset') {
-        calc = computeOffsetEstimate(inputs);
-      } else {
-        calc = computeGravureEstimate(inputs);
-      }
-
-      if (calc.error) {
-        errBox.textContent = calc.error;
-        errBox.style.display = 'block';
-        return;
-      }
-
-      const mode = document.getElementById('engineMode').value;
-      const badge = document.getElementById('engineStatusBadge');
-
-      if (mode === 'gemini') {
-        const apiKey = document.getElementById('geminiApiKey').value.trim();
-        if (!apiKey) {
-          errBox.textContent = 'กรุณากรอก Google AI Studio API Key หรือเลือกโหมด "คำนวณด้วย Agent Formula Engine"';
-          errBox.style.display = 'block';
-          return;
-        }
-        badge.textContent = '⏳ กำลังวิเคราะห์ร่วมกับ Gemini API...';
-        document.getElementById('calcSubmitBtn').disabled = true;
-        try {
-          const promptText = buildSystemPromptString() + `\n\nสเปกงานปัจจุบัน:\n- เทคโนโลยี: ${appConfig.printSystem}\n- ชื่องาน: ${inputs.jobName}\n- ขนาด: ${inputs.pieceWidth} x ${inputs.pieceLength} มม.\n- จำนวนผลิต: ${inputs.orderQty}\n- จำนวนสี: ${inputs.colorCount} สี\n- วัตถุดิบ: ${calc.materialName}`;
-          const response = await fetch(`about:invalid#zPythonSafez`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: promptText }] }],
-              generationConfig: { responseMimeType: 'application/json' }
-            })
-          });
-          const data = await response.json();
-          if (data.error) {
-            throw new Error(data.error.message || 'Gemini API Error');
-          }
-          const aiJson = JSON.parse(data.candidates[0].content.parts[0].text);
-          if (aiJson.explanation) {
-            calc.explanation = `[วิเคราะห์จาก Gemini]: ${aiJson.explanation}`;
-          }
-          badge.textContent = '🤖 ประมวลผลผ่าน AI สำเร็จ';
-        } catch (err) {
-          errBox.textContent = 'ไม่สามารถดึงข้อมูลจาก Gemini ได้ (' + err.message + ') แสดงผลด้วยระบบคำนวณภายในแอปแทน';
-          errBox.style.display = 'block';
-          badge.textContent = '⚡ คำนวณด้วยระบบภายในโรงพิมพ์';
-        } finally {
-          document.getElementById('calcSubmitBtn').disabled = false;
-        }
-      } else {
-        badge.textContent = `⚡ คำนวณตามสูตรโรงพิมพ์ (${appConfig.printSystem.toUpperCase()})`;
-      }
-
-      renderEstimateResult(inputs, calc);
-    }
-
-    function renderEstimateResult(inputs, calc) {
-      document.getElementById('resultSubtitle').textContent = `ชื่องาน: ${inputs.jobName} | จำนวน ${inputs.orderQty.toLocaleString()} ชิ้น | เทคโนโลยีพิมพ์: ${appConfig.printSystem.toUpperCase()} | พิมพ์ ${inputs.colorCount} สี`;
-
-      // KPIs
-      document.getElementById('kpiUps').textContent = `${calc.bestUps} ชิ้น/รอบ`;
-      document.getElementById('kpiUpsSub').textContent = calc.metaOrientationSub || `${calc.chosenCols} × ${calc.chosenRows} ชิ้น`;
-
-      document.getElementById('kpiTotalSheets').textContent = calc.kpiSheetsValue;
-      document.getElementById('kpiSheetsSub').textContent = calc.kpiSheetsSubText;
-
-      document.getElementById('kpiInkKg').textContent = `${calc.totalInkKg.toFixed(2)} กก.`;
-      document.getElementById('kpiInkSub').textContent = `ถมหมึก ${inputs.inkCoveragePct}% × ${inputs.colorCount} สี (รวมสูญเสีย ${appConfig.inkLossPct}%)`;
-
-      document.getElementById('kpiTotalCost').textContent = `${formatMoney(calc.totalCost)} บ.`;
-      document.getElementById('kpiCostUnitSub').textContent = `ต้นทุนเฉลี่ย ${calc.unitCost.toFixed(2)} บาท/ชิ้น`;
-
-      document.getElementById('kpiSellingPrice').textContent = `${formatMoney(calc.sellingPrice)} บ.`;
-      document.getElementById('kpiSellingWithVat').textContent = `รวม VAT ${appConfig.vatPct}% = ${formatMoney(calc.grandTotalWithVat)} บ.`;
-
-      document.getElementById('kpiUnitPrice').textContent = `${calc.unitSellingPrice.toFixed(2)} บ./ชิ้น`;
-      document.getElementById('kpiMarginSub').textContent = `บวกกำไรมาตรฐานขั้นต่ำ ${appConfig.marginPct}%`;
-
-      // Meta details
-      document.getElementById('metaPaperSize').textContent = calc.materialSpecText;
-      document.getElementById('metaPieceWithBleed').textContent = `${calc.effPieceW.toFixed(0)} × ${calc.effPieceL.toFixed(0)} มม. (รวมตัดตก ${appConfig.bleedInch} มม.)`;
-      document.getElementById('metaOrientation').textContent = calc.metaOrientationText;
-      document.getElementById('metaNetAndWaste').textContent = calc.netMaterialText;
-      document.getElementById('metaPressHours').textContent = `${calc.totalPressHours.toFixed(2)} ชม. (รวมตั้งเครื่อง ${appConfig.setupHours} ชม.)`;
-      document.getElementById('metaEnergyKwh').textContent = `${calc.energyKwh.toFixed(1)} kWh (${appConfig.machineKw} kW)`;
-
-      // Draw SVG Visualizer
-      drawSheetSvg(calc);
-
-      // Cost Breakdown Rows
-      const tbody = document.getElementById('breakdownTableBody');
-      const rows = [
-        {
-          title: calc.materialRowTitle,
-          formula: calc.materialRowFormula,
-          cost: calc.materialCost
-        },
-        {
-          title: '2. ค่าหมึกพิมพ์ผสมสีพิเศษและเฉด CMYK',
-          formula: `ปริมาณหมึกพิมพ์ ${calc.totalInkKg.toFixed(2)} กก. × ราคากิโลกรัมละ ${appConfig.inkPricePerKg.toLocaleString()} บ.`,
-          cost: calc.inkCost
-        },
-        {
-          title: '3. อุปกรณ์แม่พิมพ์เตรียมพิมพ์',
-          formula: calc.prepressLabel + ` = ${calc.prepressCost.toLocaleString()} บ.`,
-          cost: calc.prepressCost
-        },
-        {
-          title: '4. ' + calc.pressRunLabel,
-          formula: `ตั้งต้นแม่พิมพ์แรดรัน + ค่าใช้จ่ายผันแปรในการเดินเครื่องพิมพ์พิมพ์ผันตามปริมาณ`,
-          cost: calc.pressRunCost
-        },
-        {
-          title: '5. ค่าจ้างแรงงานฝ่ายช่างพิมพ์',
-          formula: `ชั่วโมงทำพิมพ์รวม ${calc.totalPressHours.toFixed(2)} ชม. × อัตราค่าจ้างเฉลี่ย ${appConfig.laborRatePerHour.toLocaleString()} บ./ชม.`,
-          cost: calc.laborCost
-        },
-        {
-          title: '6. พลังงานและระบบอบลมร้อนอุตสาหกรรม',
-          formula: `พลังงานไฟฟ้า ${calc.energyKwh.toFixed(1)} kWh × อัตราค่าไฟฟ้าโรงงาน ${appConfig.electricityRatePerKwh} บ./หน่วย`,
-          cost: calc.electricityCost
-        }
-      ];
-
-      calc.postPressDetails.forEach((pp, i) => {
-        rows.push({
-          title: `7.${i + 1} งานแปรรูปหลังพิมพ์: ${pp.name}`,
-          formula: pp.formulaText,
-          cost: pp.cost
-        });
-      });
-
-      let html = '';
-      rows.forEach(r => {
-        const pct = calc.totalCost > 0 ? ((r.cost / calc.totalCost) * 100).toFixed(1) + '%' : '0%';
-        html += `
-          <tr>
-            <td><strong>${escapeHtml(r.title)}</strong></td>
-            <td style="color:var(--ink-secondary);font-size:13px;">${escapeHtml(r.formula)}</td>
-            <td class="num"><strong>${formatMoney(r.cost)}</strong></td>
-            <td class="num" style="color:var(--muted);">${pct}</td>
-          </tr>
-        `;
-      });
-
-      const profitAmount = calc.sellingPrice - calc.totalCost;
-      html += `
-        <tr style="background: #f8fafc; font-weight: 700;">
-          <td colspan="2">รวมต้นทุนฐานรากการผลิต (Total Base Cost)</td>
-          <td class="num">${formatMoney(calc.totalCost)}</td>
-          <td class="num">100.0%</td>
-        </tr>
-        <tr>
-          <td><strong>บวกอัตราส่วนกำไรขั้นต่ำ (Margin ${appConfig.marginPct}%)</strong></td>
-          <td style="color:var(--ink-secondary);font-size:13px;">จากยอดรวมต้นทุนเพื่อการลงทุนขยายกิจการ</td>
-          <td class="num" style="color:var(--success);">+${formatMoney(profitAmount)}</td>
-          <td class="num">-</td>
-        </tr>
-        <tr class="total-row">
-          <td colspan="2">ราคาประเมินจัดจำหน่ายสุทธิ (ก่อนคำนวณภาษีมูลค่าเพิ่ม)</td>
-          <td class="num">${formatMoney(calc.sellingPrice)}</td>
-          <td class="num">รวม VAT: ${formatMoney(calc.grandTotalWithVat)}</td>
-        </tr>
-      `;
-      tbody.innerHTML = html;
-
-      document.getElementById('agentExplanationBox').innerHTML = `<strong>💡 การอธิบายเชิงลึกจากระบบสมองกล:</strong> ${escapeHtml(calc.explanation)}`;
-    }
-
     function drawSheetSvg(calc) {
       const svg = document.getElementById('sheetLayoutSvg');
       const maxW = 176;
@@ -2398,24 +1452,6 @@ ${ppLines}
 }`;
     }
 
-    function updateGeneratedPromptView() {
-      const el = document.getElementById('generatedPromptPre');
-      if (el) {
-        el.textContent = buildSystemPromptString();
-      }
-    }
-
-    function copyGeneratedPrompt() {
-      const text = buildSystemPromptString();
-      const btn = document.getElementById('copyPromptBtn');
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => {
-          btn.textContent = '✓ คัดลอก Prompt เรียบร้อย';
-          setTimeout(() => { btn.textContent = '📋 คัดลอก Prompt'; }, 2000);
-        });
-      }
-    }
-
     // =========================================================
     // 6. GOOGLE SHEETS FULL AUTO SYNC ENGINE
     // =========================================================
@@ -2423,7 +1459,7 @@ ${ppLines}
       const errBox = document.getElementById('googleSyncErrorBox');
       const succBox = document.getElementById('googleSyncSuccessBox');
       const bannerBtn = document.getElementById('btnSyncAllBanner');
-      const adminBtn = document.getElementById('btnSyncAllGoogle');
+      const headerBtn = document.getElementById('btnSyncAllHeader');
 
       errBox.style.display = 'none';
       succBox.style.display = 'none';
@@ -2432,9 +1468,9 @@ ${ppLines}
         bannerBtn.disabled = true;
         bannerBtn.textContent = '⏳ กำลังดาวน์โหลดข้อมูลจากชีต...';
       }
-      if (adminBtn) {
-        adminBtn.disabled = true;
-        adminBtn.textContent = '⏳ Syncing...';
+      if (headerBtn) {
+        headerBtn.disabled = true;
+        headerBtn.textContent = '⏳ กำลังซิงค์...';
       }
 
       try {
@@ -2504,25 +1540,16 @@ ${ppLines}
           }
         });
 
-        // Apply system-specific pricing variables based on newly synced config
+        // CRITICAL BUG FIX: Make sure synced rates are copied to the active config fields instantly!
         applySystemSpecificPricing(appConfig.printSystem);
 
         // Save and refresh views
         persistConfig();
         renderEstimatorPaperOptions();
         renderEstimatorPostPressOptions();
-        
-        if (isAdminAuthenticated) {
-          populateAdminInputs();
-          renderAdminPaperTable();
-          renderAdminRollMaterialTable();
-          renderAdminPostPressTable();
-          updateGeneratedPromptView();
-        }
-
         runCalculation();
 
-        succBox.textContent = `✓ ซิงค์ฐานข้อมูลสำเร็จ! ดึงข้อมูล ชนิดกระดาษ (${newPapers.length}), ม้วนฟิล์ม (${newRolls.length}), และงานหลังพิมพ์ (${newPostPress.length}) จาก Google Sheets ล่าสุดเสร็จสิ้นเรียบร้อยแล้ว`;
+        succBox.textContent = `✓ ซิงค์ราคากระดาษ แม่พิมพ์ ค่าแรง ค่าไฟ และราคาหมึกเฉลี่ยจาก Google Sheets สำเร็จ! (อัปเดตข้อมูลจำนวน: ${newPapers.length} กระดาษ, ${newRolls.length} ฟิล์มม้วน, ${newPostPress.length} งานหลังพิมพ์)`;
         succBox.style.display = 'block';
 
         // Update banner text to show confirmation
@@ -2532,7 +1559,7 @@ ${ppLines}
         document.getElementById('sheetsSyncBanner').innerHTML = `
           <div>
             <span class="sample-badge" style="background: var(--success); color:#fff; border-color:var(--success);">Google Sheets Synced</span>
-            ซิงค์ราคาวัตถุดิบและค่าแรงจาก Google Sheets ล่าสุดเรียบร้อยแล้ว (อัปเดตเมื่อ: ${new Date().toLocaleTimeString('th-TH')})
+            ซิงค์ราคาวัตถุดิบและสูตรจาก Google Sheets สำเร็จเรียบร้อยแล้ว (อัปเดตเมื่อ: ${new Date().toLocaleTimeString('th-TH')})
           </div>
           <button type="button" class="btn btn-secondary btn-sm" onclick="syncAllGoogleSheets()" style="border-color: var(--success-border); color: var(--success);">🔄 รีเฟรชราคา</button>
         `;
@@ -2542,10 +1569,10 @@ ${ppLines}
           ${escapeHtml(err.message)}<br><br>
           <div style="font-size:12.5px; text-align:left; background:#fff; padding:10px; border-radius:6px; border:1px solid #fee2e2; margin-top:8px; color: var(--ink);">
             <strong>💡 วิธีเผยแพร่ Google Sheets ของคุณให้หน้าเว็บดึงข้อมูลได้:</strong><br>
-            1. เปิด Google Sheets หลักของคุณ<br>
+            1. เปิด Google Sheets ของคุณ<br>
             2. กดปุ่ม <strong>ไฟล์ (File)</strong> > <strong>แชร์ (Share)</strong> > <strong>เผยแพร่ไปยังเว็บ (Publish to the Web)</strong><br>
-            3. เลือกเผยแพร่ <strong>"ทั้งเอกสาร" (Entire Document)</strong> หรือเลือกทีละแท็บ และเปลี่ยนรูปแบบเป็น <strong>"ค่าที่คั่นด้วยจุลภาค (.csv)"</strong> จากนั้นกดปุ่มเผยแพร่<br>
-            4. ระบบแอปจะดึงราคาไปคำนวณพร้อมกันโดยอัตโนมัติ
+            3. เลือกเผยแพร่ <strong>"ทั้งเอกสาร" (Entire Document)</strong> และเปลี่ยนรูปแบบเป็น <strong>"ค่าที่คั่นด้วยจุลภาค (.csv)"</strong> จากนั้นกดปุ่มเผยแพร่<br>
+            4. ระบบแอปจะดึงราคาไปประมวลผลคำนวณราคากลางโรงพิมพ์ได้ถูกต้อง 100%
           </div>
         `;
         errBox.style.display = 'block';
@@ -2554,9 +1581,9 @@ ${ppLines}
           bannerBtn.disabled = false;
           bannerBtn.textContent = '🔄 ดึงข้อมูลจากชีตล่าสุด';
         }
-        if (adminBtn) {
-          adminBtn.disabled = false;
-          adminBtn.textContent = '🔄 ซิงค์ฐานข้อมูลราคาทั้งหมดทันที (Full Sync)';
+        if (headerBtn) {
+          headerBtn.disabled = false;
+          headerBtn.textContent = '🔄 ซิงค์ฐานข้อมูลชีตล่าสุด';
         }
       }
     }
