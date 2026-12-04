@@ -720,7 +720,7 @@
             <div class="card-header">
               <div>
                 <h2 class="card-title" id="resultsTitle">2. ผลลัพธ์การคำนวณจาก Agent</h2>
-                <p class="card-desc" id="resultSubtitle">แสดงผลการใช้วัตถุดิบ ปริมาณหมึก โครงสร้างต้นทุน และราคาเสนอขาย</p>
+                <p class="card-desc" id="resultSubtitle">แสดงผลการใช้วัตถิบ ปริมาณหมึก โครงสร้างต้นทุน และราคาเสนอขาย</p>
               </div>
               <span class="status-pill" id="engineStatusBadge">ซิงค์จาก Google Sheets</span>
             </div>
@@ -929,6 +929,14 @@
       }
     } catch (e) {
       // Ignore restrictions
+    }
+
+    function persistConfig() {
+      try {
+        localStorage.setItem('siam_print_estimator_config_v3', JSON.stringify(appConfig));
+      } catch (e) {
+        // Ignore restrictions
+      }
     }
 
     // Toggle print technology
@@ -1599,14 +1607,14 @@ ${ppLines}
         succBox.textContent = `✓ ซิงค์ราคากระดาษ แม่พิมพ์ ค่าแรง ค่าไฟ และราคาหมึกเฉลี่ยจาก Google Sheets สำเร็จ! (อัปเดตข้อมูลจำนวน: ${newPapers.length} กระดาษ, ${newRolls.length} ฟิล์มม้วน, ${newPostPress.length} งานหลังพิมพ์)`;
         succBox.style.display = 'block';
 
-        // Update banner text to show confirmation
+        // Update banner text to show confirmation with exact timestamp
         document.getElementById('sheetsSyncBanner').style.background = 'var(--success-soft)';
         document.getElementById('sheetsSyncBanner').style.borderColor = 'var(--success-border)';
         document.getElementById('sheetsSyncBanner').style.color = 'var(--success)';
         document.getElementById('sheetsSyncBanner').innerHTML = `
           <div>
-            <span class="sample-badge" style="background: var(--success); color:#fff; border-color:var(--success);">Google Sheets Synced</span>
-            ซิงค์ราคาวัตถุดิบและสูตรจาก Google Sheets สำเร็จเรียบร้อยแล้ว (อัปเดตเมื่อ: ${new Date().toLocaleTimeString('th-TH')})
+            <span class="sample-badge" style="background: var(--success); color:#fff; border-color:var(--success);">Google Sheets Connected</span>
+            ซิงค์ราคาวัตถุดิบและสูตรจาก Google Sheets สำเร็จเรียบร้อยแล้ว (อัปเดตล่าสุดเมื่อ: ${new Date().toLocaleTimeString('th-TH')} น.)
           </div>
           <button type="button" class="btn btn-secondary btn-sm" onclick="syncAllGoogleSheets()" style="border-color: var(--success-border); color: var(--success);">🔄 รีเฟรชราคา</button>
         `;
@@ -1892,15 +1900,6 @@ ${ppLines}
       tbody.innerHTML = html;
 
       document.getElementById('agentExplanationBox').innerHTML = `<strong>💡 การอธิบายเชิงลึกจากระบบสมองกล:</strong> ${escapeHtml(calc.explanation)}`;
-    }
-
-    // Escape HTML Helper
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
     }
 
     document.getElementById('estimatorForm').addEventListener('submit', runCalculation);
