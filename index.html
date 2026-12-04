@@ -1629,6 +1629,9 @@ ${ppLines}
     }
 
     function parseCsvText(text) {
+      if (text.startsWith('\ufeff')) {
+        text = text.slice(1);
+      }
       const lines = text.split(/\r?\n/);
       const result = [];
       if (lines.length === 0) return result;
