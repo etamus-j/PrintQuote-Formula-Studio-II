@@ -42,9 +42,11 @@
       --space-8: 32px;
       --font: 'Sarabun', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
+
     * {
       box-sizing: border-box;
     }
+
     body {
       margin: 0;
       font-family: var(--font);
@@ -53,7 +55,7 @@
       line-height: 1.55;
       font-size: 15px;
     }
-    /* Header */
+
     .app-header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -61,6 +63,7 @@
       top: 0;
       z-index: 30;
     }
+
     .header-inner {
       max-width: 1280px;
       margin: 0 auto;
@@ -71,11 +74,13 @@
       justify-content: space-between;
       gap: var(--space-4);
     }
+
     .brand-group {
       display: flex;
       align-items: center;
       gap: var(--space-3);
     }
+
     .brand-icon {
       width: 40px;
       height: 40px;
@@ -89,24 +94,26 @@
       font-size: 18px;
       flex-shrink: 0;
     }
+
     .brand-title {
       margin: 0;
       font-size: 19px;
       font-weight: 700;
       color: var(--ink);
     }
+
     .brand-subtitle {
       margin: 0;
       font-size: 13px;
       color: var(--muted);
     }
-    /* Main Container */
+
     .container {
       max-width: 1280px;
       margin: 0 auto;
       padding: var(--space-6);
     }
-    /* Notice Banner for Sheets Sync */
+
     .sample-banner {
       background: var(--brand-soft);
       border: 1px solid var(--brand-border);
@@ -121,6 +128,7 @@
       flex-wrap: wrap;
       gap: var(--space-3);
     }
+
     .sample-badge {
       display: inline-block;
       background: var(--brand);
@@ -131,7 +139,7 @@
       border-radius: 999px;
       margin-right: 6px;
     }
-    /* System Selector Toggle */
+
     .system-toggle-container {
       background: var(--brand-soft);
       border: 1px solid var(--brand-border);
@@ -144,11 +152,13 @@
       gap: var(--space-3);
       flex-wrap: wrap;
     }
+
     .system-toggle-title {
       font-weight: 700;
       font-size: 15px;
       color: var(--brand);
     }
+
     .toggle-buttons {
       display: flex;
       background: var(--surface);
@@ -156,6 +166,7 @@
       padding: 3px;
       border-radius: 8px;
     }
+
     .toggle-btn {
       font: inherit;
       font-size: 13.5px;
@@ -168,22 +179,25 @@
       cursor: pointer;
       transition: all 0.1s ease;
     }
+
     .toggle-btn.active {
       background: var(--brand);
       color: #fff;
     }
-    /* Layout Grids */
+
     .estimator-layout {
       display: grid;
       grid-template-columns: 1fr;
       gap: var(--space-6);
       align-items: start;
     }
+
     @media (min-width: 992px) {
       .estimator-layout {
         grid-template-columns: 480px 1fr;
       }
     }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -191,6 +205,7 @@
       box-shadow: var(--shadow);
       padding: var(--space-6);
     }
+
     .card-header {
       margin-bottom: var(--space-4);
       padding-bottom: var(--space-3);
@@ -201,34 +216,40 @@
       gap: var(--space-2);
       flex-wrap: wrap;
     }
+
     .card-title {
       margin: 0;
       font-size: 17px;
       font-weight: 700;
       color: var(--ink);
     }
+
     .card-desc {
       margin: 2px 0 0 0;
       font-size: 13px;
       color: var(--muted);
     }
-    /* Form Controls */
+
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: var(--space-3);
     }
+
     @media (max-width: 520px) {
       .form-grid {
         grid-template-columns: 1fr;
       }
     }
+
     .form-group {
       margin-bottom: var(--space-3);
     }
+
     .form-group.full {
       grid-column: 1 / -1;
     }
+
     label {
       display: block;
       font-size: 13.5px;
@@ -236,16 +257,16 @@
       color: var(--ink-secondary);
       margin-bottom: 5px;
     }
+
     .label-hint {
       font-weight: 400;
       color: var(--muted);
       font-size: 12px;
     }
+
     input[type="text"],
     input[type="number"],
-    input[type="password"],
-    select,
-    textarea {
+    select {
       width: 100%;
       font: inherit;
       font-size: 14.5px;
@@ -256,14 +277,14 @@
       color: var(--ink);
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
+
     input:focus,
-    select:focus,
-    textarea:focus {
+    select:focus {
       outline: none;
       border-color: var(--brand);
       box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.14);
     }
-    /* Post-press checkboxes list */
+
     .postpress-list {
       display: grid;
       grid-template-columns: 1fr;
@@ -275,6 +296,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
     }
+
     .postpress-option {
       display: flex;
       align-items: center;
@@ -287,10 +309,12 @@
       font-size: 13.5px;
       cursor: pointer;
     }
+
     .postpress-option:hover {
       border-color: var(--brand-border);
       background: var(--brand-soft);
     }
+
     .postpress-option input[type="checkbox"] {
       width: 16px;
       height: 16px;
@@ -298,17 +322,19 @@
       cursor: pointer;
       margin: 0;
     }
+
     .postpress-option-left {
       display: flex;
       align-items: center;
       gap: 8px;
     }
+
     .postpress-rate-tag {
       font-size: 12px;
       color: var(--muted);
       white-space: nowrap;
     }
-    /* Buttons */
+
     .btn {
       font: inherit;
       font-size: 14.5px;
@@ -323,36 +349,43 @@
       justify-content: center;
       gap: 8px;
     }
+
     .btn-primary {
       background: var(--brand);
       color: #ffffff;
     }
+
     .btn-primary:hover {
       background: var(--brand-hover);
     }
+
     .btn-secondary {
       background: var(--surface);
       color: var(--ink-secondary);
       border-color: var(--border-strong);
     }
+
     .btn-secondary:hover {
       background: var(--surface-alt);
       color: var(--ink);
     }
+
     .btn-sm {
       font-size: 13px;
       padding: 6px 12px;
     }
+
     .btn-block {
       width: 100%;
     }
-    /* KPI Result Cards */
+
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: var(--space-3);
       margin-bottom: var(--space-5);
     }
+
     .kpi-card {
       background: var(--surface-alt);
       border: 1px solid var(--border);
@@ -360,11 +393,13 @@
       border-radius: var(--radius-sm);
       padding: 14px 16px;
     }
+
     .kpi-card.highlight-green {
       background: var(--success-soft);
       border-color: var(--success-border);
       border-left: 4px solid var(--success);
     }
+
     .kpi-label {
       font-size: 12.5px;
       color: var(--muted);
@@ -372,22 +407,25 @@
       display: block;
       margin-bottom: 4px;
     }
+
     .kpi-value {
       font-size: 21px;
       font-weight: 700;
       color: var(--ink);
       display: block;
     }
+
     .kpi-card.highlight-green .kpi-value {
       color: var(--success);
     }
+
     .kpi-sub {
       font-size: 12px;
       color: var(--muted);
       margin-top: 2px;
       display: block;
     }
-    /* Sheet Layout Visualizer */
+
     .layout-visualizer-box {
       background: var(--surface-alt);
       border: 1px solid var(--border);
@@ -399,11 +437,13 @@
       gap: var(--space-4);
       align-items: center;
     }
+
     @media (min-width: 640px) {
       .layout-visualizer-box {
         grid-template-columns: 220px 1fr;
       }
     }
+
     .sheet-canvas-wrap {
       display: flex;
       flex-direction: column;
@@ -415,6 +455,7 @@
       padding: 12px;
       min-height: 150px;
     }
+
     .sheet-meta-list {
       margin: 0;
       padding: 0;
@@ -424,33 +465,38 @@
       gap: 10px;
       font-size: 13.5px;
     }
+
     .sheet-meta-item {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 6px;
       padding: 8px 12px;
     }
+
     .sheet-meta-item span {
       display: block;
       font-size: 12px;
       color: var(--muted);
     }
+
     .sheet-meta-item strong {
       color: var(--ink);
       font-size: 14px;
     }
-    /* Tables */
+
     .table-wrap {
       overflow-x: auto;
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
     }
+
     table {
       width: 100%;
       border-collapse: collapse;
       font-size: 14px;
       background: var(--surface);
     }
+
     th {
       background: var(--surface-alt);
       color: var(--ink-secondary);
@@ -460,27 +506,33 @@
       border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
+
     td {
       padding: 10px 14px;
       border-bottom: 1px solid var(--border);
       vertical-align: middle;
     }
+
     tr:last-child td {
       border-bottom: none;
     }
+
     tbody tr:hover {
       background: #f8fafc;
     }
+
     .num {
       text-align: right;
       font-variant-numeric: tabular-nums;
     }
+
     .total-row td {
       background: var(--brand-soft);
       font-weight: 700;
       color: var(--brand);
       border-top: 2px solid var(--brand-border);
     }
+
     .status-pill {
       display: inline-flex;
       align-items: center;
@@ -493,6 +545,7 @@
       color: var(--brand);
       border: 1px solid var(--brand-border);
     }
+
     .error-banner {
       background: var(--danger-soft);
       border: 1px solid #fecaca;
@@ -504,9 +557,9 @@
       display: none;
     }
   </style>
-<style data-link-removed-style>a[data-link-removed],a[href*="zPythonSafez"]:not([onclick]){pointer-events:none!important;cursor:default!important;opacity:.6}</style></head>
+</head>
 <body>
-  <!-- Top Header -->
+
   <header class="app-header">
     <div class="header-inner">
       <div class="brand-group">
@@ -521,24 +574,20 @@
       </div>
     </div>
   </header>
+
   <main class="container">
-    <!-- Google Sheets Sync Banner / Notice -->
-    <div id="sheetsSyncBanner" class="sample-banner" style="background: var(--brand-soft); border-color: var(--brand-border); color: var(--brand); font-weight: 500;">
+    <div id="sheetsSyncBanner" class="sample-banner">
       <div>
-        <span class="sample-badge" style="background: var(--brand); color:#fff; border-color:var(--brand);">Google Sheets Connected</span>
+        <span class="sample-badge">Google Sheets Connected</span>
         เชื่อมต่อฐานข้อมูลราคาและค่าตั้งต้นจาก Google Sheets โรงพิมพ์เรียบร้อยแล้ว ทุกการแก้ไขบนชีตจะถูกดึงมาใช้โดยอัตโนมัติ
       </div>
       <button type="button" class="btn btn-primary btn-sm" onclick="syncAllGoogleSheets()" id="btnSyncAllBanner">🔄 ดึงข้อมูลจากชีตล่าสุด</button>
     </div>
+
     <div id="googleSyncErrorBox" class="error-banner" style="margin-bottom: var(--space-5);"></div>
     <div id="googleSyncSuccessBox" class="sample-banner" style="display: none; margin-bottom: var(--space-5); background: var(--success-soft); border-color: var(--success-border); color: var(--success);"></div>
 
-    <!-- ==========================================
-         VIEW 1: SALES ESTIMATOR (หน้าคำนวณราคางานพิมพ์)
-         ========================================== -->
     <section id="viewEstimator" class="view-section active">
-      
-      <!-- System Selector Toggle -->
       <div class="system-toggle-container">
         <div class="system-toggle-title">เลือกเทคโนโลยีการพิมพ์ที่ต้องการคำนวณ:</div>
         <div class="toggle-buttons">
@@ -546,8 +595,8 @@
           <button type="button" class="toggle-btn" id="toggleGravure" onclick="setPrintSystem('gravure')">🌀 Gravure (พิมพ์ม้วนฟิล์ม/กระดาษ)</button>
         </div>
       </div>
+
       <div class="estimator-layout">
-        <!-- Left Panel: Job Inputs -->
         <div class="card">
           <div class="card-header">
             <div>
@@ -555,13 +604,15 @@
               <p class="card-desc" id="inputsCardDesc">ระบุขนาด จำนวนสี วัตถุดิบ และลักษณะงานหลังพิมพ์</p>
             </div>
           </div>
+
           <div id="calcErrorBox" class="error-banner"></div>
+
           <form id="estimatorForm">
             <div class="form-group">
               <label for="jobName">ชื่องาน / ลักษณะงานพิมพ์</label>
               <input type="text" id="jobName" value="กล่องบรรจุภัณฑ์และฉลากอัจฉริยะ" placeholder="เช่น กล่องสบู่, แผ่นพับ A4, ซองขนม, ฟิล์มหด" required>
             </div>
-            <!-- Dimensions -->
+
             <div class="form-grid">
               <div class="form-group">
                 <label for="pieceWidth" id="lblPieceWidth">ความกว้างชิ้นงานกางออก (มม.)</label>
@@ -572,7 +623,7 @@
                 <input type="number" id="pieceLength" step="0.1" min="1" max="5000" value="220" required>
               </div>
             </div>
-            <!-- Circumference & Width (Conditional for Gravure) -->
+
             <div class="form-grid" id="gravureExtraInputs" style="display: none;">
               <div class="form-group">
                 <label for="cylinderCircum">เส้นรอบวงกระบอกพิมพ์แม่พิมพ์ (มม.)</label>
@@ -583,6 +634,7 @@
                 <input type="number" id="gravureMargin" step="0.5" min="0" max="250" value="12.0">
               </div>
             </div>
+
             <div class="form-grid">
               <div class="form-group">
                 <label for="orderQty">จำนวนผลิต (ชิ้น)</label>
@@ -600,6 +652,7 @@
                 </select>
               </div>
             </div>
+
             <div class="form-grid">
               <div class="form-group">
                 <label for="materialSelect" id="lblMaterialSelect">ชนิดกระดาษ / วัตถุดิบหลัก</label>
@@ -607,9 +660,10 @@
               </div>
               <div class="form-group">
                 <label for="inkCoveragePct">พื้นที่ถมหมึกเฉลี่ย (%) <span class="label-hint">ใช้ประเมินน้ำหนักหมึก</span></label>
-                <input type="number" id="inkCoveragePct" step="1" min="5" max="100" value="35" required>
+                <input type="number" id="inkCoveragePct" step="1" min="1" max="100" value="35" required>
               </div>
             </div>
+
             <div class="form-group">
               <label>ลักษณะงานหลังพิมพ์และค่าใช้จ่ายเพิ่มเติม <span class="label-hint">(ดึงรายการสดจาก Google Sheets)</span></label>
               <div id="postPressCheckboxes" class="postpress-list"></div>
@@ -620,17 +674,17 @@
             </button>
           </form>
         </div>
-        <!-- Right Panel: Results Display -->
+
         <div>
           <div class="card">
             <div class="card-header">
               <div>
                 <h2 class="card-title" id="resultsTitle">2. ผลลัพธ์การคำนวณจาก Agent</h2>
-                <p class="card-desc" id="resultSubtitle">แสดงผลการใช้วัตถิบ ปริมาณหมึก โครงสร้างต้นทุน และราคาเสนอขาย</p>
+                <p class="card-desc" id="resultSubtitle">แสดงผลการใช้วัตถุดิบ ปริมาณหมึก โครงสร้างต้นทุน และราคาเสนอขาย</p>
               </div>
               <span class="status-pill" id="engineStatusBadge">ซิงค์จาก Google Sheets</span>
             </div>
-            <!-- Headline KPIs -->
+
             <div class="kpi-grid">
               <div class="kpi-card" id="kpiCardUps">
                 <span class="kpi-label" id="lblKpiUps">วางเลเอาต์ต่อแผ่นใหญ่ (Ups)</span>
@@ -663,7 +717,7 @@
                 <span class="kpi-sub" id="kpiMarginSub">-</span>
               </div>
             </div>
-            <!-- Visual Layout Plan -->
+
             <div class="layout-visualizer-box">
               <div class="sheet-canvas-wrap">
                 <svg id="sheetLayoutSvg" width="190" height="135" viewBox="0 0 190 135" aria-label="แผนผังจำลองเลเอาต์แผ่นพิมพ์/ม้วนฟิล์ม"></svg>
@@ -696,7 +750,7 @@
                 </li>
               </ul>
             </div>
-            <!-- Cost Breakdown Table -->
+
             <h3 style="font-size: 15.5px; margin: 0 0 10px 0; color: var(--ink);">ตารางแจกแจงต้นทุนและราคาขายตามสูตร (Cost &amp; Price Breakdown)</h3>
             <div class="table-wrap">
               <table>
@@ -717,21 +771,20 @@
       </div>
     </section>
   </main>
+
   <script>
-    // =========================================================
-    // 0. GLOBAL ERROR WATCHDOG & HELPERS (Fully Hoisted)
-    // =========================================================
     window.onerror = function(message, source, lineno, colno, error) {
       const errBox = document.getElementById('calcErrorBox');
       if (errBox) {
-        errBox.innerHTML = `<strong>⚠️ ตรวจพบข้อผิดพลาดในระบบแอปพลิเคชัน:</strong><br>${message}<br><small>ที่มา: ${source}:${lineno}:${colno}</small>`;
+        errBox.innerHTML = `<strong>⚠️ ตรวจพบข้อผิดพลาดในระบบ:</strong><br>${escapeHtml(message)}<br><small>ที่มา: ${source}:${lineno}:${colno}</small>`;
         errBox.style.display = 'block';
       }
-      return false; // let it also log to browser console
+      return false;
     };
 
     function formatMoney(num) {
-      return Number(num || 0).toLocaleString('th-TH', {
+      const val = Number(num);
+      return (isNaN(val) ? 0 : val).toLocaleString('th-TH', {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2
       });
@@ -745,14 +798,8 @@
         .replace(/"/g, '&quot;');
     }
 
-
-
-    // =========================================================
-    // 1. DEFAULT CONFIGURATION & STATE (Syncable with Google Sheets)
-    // =========================================================
     const SPREADSHEET_ID = '2PACX-1vTP62g6PuEbiLIJiii5GECD91JX6i2bxnaF8F0cgWoFdmOek-cCNeEjMvaIqYnZ9UqwWTYOdS6aK5mU';
-    
-    // Sub-sheets GID mapping
+
     const GID_MAP = {
       papers: '2130337530',
       rollMaterials: '963471832',
@@ -763,16 +810,17 @@
 
     function getInitialConfig() {
       return {
-        printSystem: 'offset', // 'offset' or 'gravure'
+        printSystem: 'offset',
         bleedInch: 3.0,
         gripperInch: 12.0,
         setupWasteSheets: 150,
         wastePerColor: 25,
         runWastePct: 3.0,
-        inkGramPer1000SqIn: 1.8,
+        inkGramPerSqM: 1.8,
         inkLossPct: 15.0,
         inkPriceOffset: 350,
         inkPriceGravure: 280,
+        inkPricePerKg: 350,
         marginPct: 30.0,
         vatPct: 7.0,
         plateCostPerColor: 350,
@@ -784,14 +832,13 @@
         machineKw: 28,
         electricityRatePerKwh: 4.5,
         
-        // Gravure Specific Defaults
         gravureEngraveCostPerColor: 5000,
         gravureSetupWasteMeters: 200,
         gravureWastePerColorMeters: 50,
         gravureRunWastePct: 4.0,
         gravureSpeedMpm: 120,
         gravureSideMarginInch: 12.0,
-        // Sheet Labor/Energy Master Table Cache
+        
         sheetLaborEnergyCache: {},
         papers: [
           { id: 'p1', name: 'กระดาษอาร์ตการ์ด 310 แกรม (635x889 มม.)', width: 635, length: 889, pricePerReam: 4500, sheetsPerReam: 500 },
@@ -819,7 +866,6 @@
 
     let appConfig = getInitialConfig();
 
-    // Try loading saved state
     try {
       const saved = localStorage.getItem('siam_print_estimator_config_v3');
       if (saved) {
@@ -828,29 +874,22 @@
           appConfig = Object.assign(getInitialConfig(), parsed);
         }
       }
-    } catch (e) {
-      // Ignore restrictions
-    }
+    } catch (e) {}
 
     function persistConfig() {
       try {
         localStorage.setItem('siam_print_estimator_config_v3', JSON.stringify(appConfig));
-      } catch (e) {
-        // Ignore restrictions
-      }
+      } catch (e) {}
     }
 
-    // Toggle print technology
     function setPrintSystem(system) {
       appConfig.printSystem = system;
       persistConfig();
-      // Apply cached labor/machinery configurations if parsed from Sheet
       applySystemSpecificPricing(system);
-      // UI Toggles
+
       document.getElementById('toggleOffset').classList.toggle('active', system === 'offset');
       document.getElementById('toggleGravure').classList.toggle('active', system === 'gravure');
       
-      // Adjust input title and fields
       if (system === 'offset') {
         document.getElementById('inputsCardTitle').innerHTML = '1. กรอกสเปกงานพิมพ์ Offset (แผ่น)';
         document.getElementById('lblPieceWidth').innerHTML = 'ความกว้างชิ้นงานกางออก (มม.)';
@@ -858,7 +897,6 @@
         document.getElementById('lblMaterialSelect').innerHTML = 'ชนิดกระดาษ / วัตถุดิบหลัก';
         document.getElementById('gravureExtraInputs').style.display = 'none';
         
-        // KPI labels
         document.getElementById('lblKpiUps').innerHTML = 'วางเลเอาต์ต่อแผ่นใหญ่ (Ups)';
         document.getElementById('lblKpiSheets').innerHTML = 'ใช้กระดาษพิมพ์รวม (แผ่นใหญ่)';
         document.getElementById('metaMaterialLabel').innerHTML = 'ขนาดกระดาษแผ่นใหญ่';
@@ -870,18 +908,16 @@
         document.getElementById('lblMaterialSelect').innerHTML = 'ชนิดฟิล์ม / วัตถุดิบม้วน';
         document.getElementById('gravureExtraInputs').style.display = 'flex';
         
-        // KPI labels
         document.getElementById('lblKpiUps').innerHTML = 'จำนวนชิ้นต่อรอบกระบอก (Ups)';
         document.getElementById('lblKpiSheets').innerHTML = 'น้ำหนักม้วนวัตถุดิบพิมพ์รวม';
         document.getElementById('metaMaterialLabel').innerHTML = 'หน้ากว้างม้วนและหน้าพิมพ์';
         document.getElementById('metaNetAndWasteLabel').innerHTML = 'ความยาวม้วนสุทธิ + เผื่อเสีย';
       }
       renderEstimatorPaperOptions();
-      renderEstimatorPostPressOptions(); // Ensure checkboxes are rendered on startup
+      renderEstimatorPostPressOptions();
       runCalculation();
     }
 
-    // Apply system specific rates loaded from Sheet Labor/Energy tab
     function applySystemSpecificPricing(system) {
       const cache = appConfig.sheetLaborEnergyCache || {};
       if (system === 'offset') {
@@ -900,9 +936,6 @@
       appConfig.electricityRatePerKwh = cache['electricity_rate'] !== undefined ? cache['electricity_rate'] : 4.5;
     }
 
-    // =========================================================
-    // 4. ESTIMATOR OPTIONS & CALCULATION ENGINE
-    // =========================================================
     function renderEstimatorPaperOptions() {
       const select = document.getElementById('materialSelect');
       const currentVal = select.value;
@@ -956,7 +989,7 @@
         label.className = 'postpress-option';
         label.innerHTML = `
           <div class="postpress-option-left">
-            <input type="checkbox" name="postPressItem" value="${item.id}" ${isChecked ? 'checked' : ''}>
+            <input type="checkbox" name="postPressItem" value="${escapeHtml(item.id)}" ${isChecked ? 'checked' : ''}>
             <span>${escapeHtml(item.name)}</span>
           </div>
           <span class="postpress-rate-tag">${rateDesc}</span>
@@ -972,15 +1005,14 @@
       const usableSheetW = Math.max(10, paper.width - appConfig.gripperInch);
       const usableSheetL = paper.length;
 
-      // Normal orientation
       const colsNormal = Math.floor(usableSheetW / effPieceW);
       const rowsNormal = Math.floor(usableSheetL / effPieceL);
       const upsNormal = Math.max(0, colsNormal * rowsNormal);
 
-      // Rotated 90 deg orientation
       const colsRotated = Math.floor(usableSheetW / effPieceL);
       const rowsRotated = Math.floor(usableSheetL / effPieceW);
       const upsRotated = Math.max(0, colsRotated * rowsRotated);
+
       const isRotated = upsRotated > upsNormal;
       const bestUps = Math.max(upsNormal, upsRotated);
       const chosenCols = isRotated ? colsRotated : colsNormal;
@@ -992,7 +1024,6 @@
         };
       }
 
-      // Sheets calculation
       const netSheets = Math.ceil(inputs.orderQty / bestUps);
       const colorWaste = appConfig.wastePerColor * inputs.colorCount;
       const runWaste = Math.ceil(netSheets * (appConfig.runWastePct / 100));
@@ -1000,33 +1031,29 @@
       const totalSheets = netSheets + wasteSheets;
       const totalReams = totalSheets / paper.sheetsPerReam;
 
-      // Ink calculation (kg) based on g/m²
       const pieceAreaSqM = (inputs.pieceWidth * inputs.pieceLength) / 1000000;
       const totalPrintedAreaSqM = pieceAreaSqM * bestUps * totalSheets;
       const coverageRatio = inputs.inkCoveragePct / 100;
-      const rawInkGrams = totalPrintedAreaSqM * coverageRatio * inputs.colorCount * appConfig.inkGramPer1000SqIn;
+      const rawInkGrams = totalPrintedAreaSqM * coverageRatio * inputs.colorCount * appConfig.inkGramPerSqM;
       const totalInkKg = (rawInkGrams / 1000) * (1 + (appConfig.inkLossPct / 100));
       const inkCost = totalInkKg * appConfig.inkPricePerKg;
 
-      // Paper cost
       const pricePerSheet = paper.pricePerReam / paper.sheetsPerReam;
       const materialCost = totalSheets * pricePerSheet;
 
-      // Plate & Make-ready & Press Run
       const prepressCost = inputs.colorCount * appConfig.plateCostPerColor;
       const pressRunCost = appConfig.makeReadyCost + (totalSheets * inputs.colorCount * appConfig.pressRunPerSheetColor);
 
-      // Press time, Labor & Electricity
       const runHours = totalSheets / appConfig.pressSpeedPerHour;
       const totalPressHours = appConfig.setupHours + runHours;
       const laborCost = totalPressHours * appConfig.laborRatePerHour;
       const energyKwh = totalPressHours * appConfig.machineKw;
       const electricityCost = energyKwh * appConfig.electricityRatePerKwh;
 
-      // Post-press items
       const sheetAreaSqM = (paper.width * paper.length) / 1000000;
       const postPressDetails = [];
       let postPressTotal = 0;
+
       inputs.selectedPostPressIds.forEach(id => {
         const item = appConfig.postPressItems.find(x => x.id === id);
         if (!item) return;
@@ -1094,7 +1121,7 @@
         unitSellingPrice,
         materialRowTitle: '1. ค่ากระดาษพิมพ์แผ่นใหญ่',
         materialRowFormula: `${totalSheets.toLocaleString()} แผ่น × (${paper.pricePerReam.toLocaleString()} บ. ÷ ${paper.sheetsPerReam} แผ่น)`,
-        explanation: `พิมพ์ระบบ Offset บนกระดาษ ${paper.name} ได้ ${bestUps} Ups/แผ่นใหญ่ (${isRotated ? 'หมุนลายพิมพ์ 90 องศา' : 'วางแนวปกติ'} เพื่อใช้พื้นที่ให้คุ้มค่าที่สุด) ใช้กระดาษจริงรวมพิมพ์และเผื่อเสีย ${totalSheets.toLocaleString()} แผ่นใหญ่ (${totalReams.toFixed(2)} รีม)`
+        explanation: `พิมพ์ระบบ Offset บนกระดาษ ${paper.name} ได้ ${bestUps} Ups/แผ่นใหญ่ (${isRotated ? 'หมุนลายพิมพ์ 90 องศา' : 'วางแนวปกติ'}) ใช้กระดาษจริงรวมพิมพ์และเผื่อเสีย ${totalSheets.toLocaleString()} แผ่นใหญ่ (${totalReams.toFixed(2)} รีม)`
       };
     }
 
@@ -1104,6 +1131,7 @@
       const effPieceL = inputs.pieceLength + appConfig.bleedInch;
       const usableWebW = Math.max(10, roll.width - (inputs.gravureMargin * 2));
       const cylinderCircum = inputs.cylinderCircum;
+
       const cols = Math.floor(usableWebW / effPieceW);
       const rows = Math.floor(cylinderCircum / effPieceL);
       const bestUps = Math.max(0, cols * rows);
@@ -1118,43 +1146,35 @@
       const circumferenceMeters = cylinderCircum / 1000;
       const netMeters = cylinderRevolutions * circumferenceMeters;
 
-      // Roll waste calculation
       const colorWasteMeters = appConfig.gravureWastePerColorMeters * inputs.colorCount;
       const runWasteMeters = netMeters * (appConfig.gravureRunWastePct / 100);
       const totalWasteMeters = appConfig.gravureSetupWasteMeters + colorWasteMeters + runWasteMeters;
       const totalMeters = netMeters + totalWasteMeters;
 
-      // Weight calculation in Kg
       const webWidthMeters = roll.width / 1000;
       const squareMetersTotal = totalMeters * webWidthMeters;
       const totalWeightKg = squareMetersTotal * (roll.gsm / 1000);
       const materialCost = totalWeightKg * roll.pricePerKg;
 
-      // Cylinder Blocks Cost
       const prepressCost = inputs.colorCount * appConfig.gravureEngraveCostPerColor;
 
-      // Gravure Press Setup & Run time
       const pressRunMinutes = totalMeters / appConfig.gravureSpeedMpm;
       const runHours = pressRunMinutes / 60;
       const totalPressHours = appConfig.setupHours + runHours;
 
-      // Labor & Electricity Cost
       const laborCost = totalPressHours * appConfig.laborRatePerHour;
       const energyKwh = totalPressHours * appConfig.machineKw;
       const electricityCost = energyKwh * appConfig.electricityRatePerKwh;
 
-      // Ink calculation
       const pieceAreaSqM = (inputs.pieceWidth * inputs.pieceLength) / 1000000;
-      const totalPrintedAreaSqM = pieceAreaSqM * bestUps * cylinderRevolutions * (totalMeters / netMeters);
+      const totalPrintedAreaSqM = pieceAreaSqM * bestUps * cylinderRevolutions * (netMeters > 0 ? (totalMeters / netMeters) : 1);
       const coverageRatio = inputs.inkCoveragePct / 100;
-      const rawInkGrams = totalPrintedAreaSqM * coverageRatio * inputs.colorCount * appConfig.inkGramPer1000SqIn;
+      const rawInkGrams = totalPrintedAreaSqM * coverageRatio * inputs.colorCount * appConfig.inkGramPerSqM;
       const totalInkKg = (rawInkGrams / 1000) * (1 + (appConfig.inkLossPct / 100));
       const inkCost = totalInkKg * appConfig.inkPricePerKg;
 
-      // Press running cost
       const pressRunCost = appConfig.makeReadyCost + (totalMeters * 1.50);
 
-      // Post-press items
       const postPressDetails = [];
       let postPressTotal = 0;
       inputs.selectedPostPressIds.forEach(id => {
@@ -1233,7 +1253,6 @@
       const maxW = 176;
       const maxH = 120;
       if (appConfig.printSystem === 'offset') {
-        // Draw flat sheet in millimeters
         const paperLength = calc.paperLength || 889;
         const paperWidth = calc.paperWidth || 635;
         const scale = Math.min(maxW / paperLength, maxH / paperWidth);
@@ -1260,10 +1279,8 @@
         svg.innerHTML = rects;
         document.getElementById('svgCaption').textContent = `กระดาษพิมพ์ Offset แบบแผ่น (สีชมพูคือแถบจับ Gripper ${appConfig.gripperInch} มม.)`;
       } else {
-        // Draw cylindrical repeat on web roll in millimeters
         const rollWidth = calc.rollWidth || 762;
-        const cylinderCircum = calc.cylinderCircum || 550;
-        const visualLength = 1000; // 1 meter equivalent
+        const visualLength = 1000;
         const scale = Math.min(maxW / visualLength, maxH / rollWidth);
         const drawL = visualLength * scale;
         const drawW = rollWidth * scale;
@@ -1271,11 +1288,9 @@
         const offsetY = (135 - drawW) / 2;
         let rollPaths = `
           <rect x="${offsetX}" y="${offsetY}" width="${drawL}" height="${drawW}" fill="#f1f5f9" stroke="#0284c7" stroke-dasharray="3 3" stroke-width="1.2" rx="0"/>
-          <!-- Cylinder repeat borders (Left and right repeating lines) -->
           <line x1="${offsetX}" y1="${offsetY}" x2="${offsetX}" y2="${offsetY + drawW}" stroke="#ef4444" stroke-width="2"/>
           <line x1="${offsetX + drawL}" y1="${offsetY}" x2="${offsetX + drawL}" y2="${offsetY + drawW}" stroke="#ef4444" stroke-width="2"/>
         `;
-        // draw continuous repeat pieces
         const pW = (calc.effPieceW || 100) * scale;
         const pL = (calc.effPieceL || 150) * scale;
         for (let c = 0; c < calc.chosenCols; c++) {
@@ -1292,16 +1307,10 @@
       }
     }
 
-
-
-    // =========================================================
-    // 6. GOOGLE SHEETS FULL AUTO SYNC ENGINE & ROUTE NORMALIZER
-    // =========================================================
     function getSyncUrl(sheetKey) {
       const id = SPREADSHEET_ID;
       const gid = GID_MAP[sheetKey];
       const cacheBust = `&_cb=${Date.now()}`;
-      // Autodetect published web sheets token vs edit spreadsheets ID
       if (id.startsWith('2PACX-') || id.includes('pub')) {
         const cleanId = id.replace(/.*\/d\/e\/|.*\/d\/|\/pub.*/g, '');
         return `https://docs.google.com/spreadsheets/d/e/${cleanId}/pub?output=csv&gid=${gid}${cacheBust}`;
@@ -1310,7 +1319,6 @@
       }
     }
 
-    // Defensive formatting-robust parsers
     function parseSafeFloat(val) {
       if (val === undefined || val === null) return NaN;
       const clean = String(val).replace(/,/g, '').replace(/[^0-9.-]/g, '').trim();
@@ -1341,7 +1349,6 @@
         headerBtn.textContent = '⏳ กำลังซิงค์...';
       }
       try {
-        // Step 1: Sync papers using defensive route normalizer URL
         const paperCsvUrl = getSyncUrl('papers');
         const paperRes = await fetch(paperCsvUrl);
         if (!paperRes.ok) throw new Error('ไม่สามารถเข้าถึงแท็บ papers ได้');
@@ -1362,7 +1369,6 @@
         });
         if (newPapers.length > 0) appConfig.papers = newPapers;
 
-        // Step 2: Sync rollMaterials
         const rollCsvUrl = getSyncUrl('rollMaterials');
         const rollRes = await fetch(rollCsvUrl);
         if (!rollRes.ok) throw new Error('ไม่สามารถเข้าถึงแท็บ rollMaterials ได้');
@@ -1381,7 +1387,6 @@
         });
         if (newRolls.length > 0) appConfig.rollMaterials = newRolls;
 
-        // Step 3: Sync post_press_costs
         const ppCsvUrl = getSyncUrl('post_press_costs');
         const ppRes = await fetch(ppCsvUrl);
         if (!ppRes.ok) throw new Error('ไม่สามารถเข้าถึงแท็บ post_press_costs ได้');
@@ -1400,14 +1405,12 @@
         });
         if (newPostPress.length > 0) appConfig.postPressItems = newPostPress;
 
-        // Step 4: Sync config_labor_energy parameters
         const cfgCsvUrl = getSyncUrl('config_labor_energy');
         const cfgRes = await fetch(cfgCsvUrl);
         if (!cfgRes.ok) throw new Error('ไม่สามารถเข้าถึงแท็บ config_labor_energy ได้');
         const cfgText = await cfgRes.text();
         const cfgRows = parseCsvText(cfgText);
         
-        // Cache parameters into config
         appConfig.sheetLaborEnergyCache = {};
         cfgRows.forEach(row => {
           const key = findCsvValue(row, ['parameter_key', 'key', 'รหัสพารามิเตอร์']);
@@ -1417,10 +1420,7 @@
           }
         });
 
-        // Copy synced rates to active config fields
         applySystemSpecificPricing(appConfig.printSystem);
-
-        // Save and refresh views
         persistConfig();
         renderEstimatorPaperOptions();
         renderEstimatorPostPressOptions();
@@ -1429,11 +1429,11 @@
         succBox.textContent = `✓ ซิงค์ราคากระดาษ แม่พิมพ์ ค่าแรง ค่าไฟ และราคาหมึกเฉลี่ยจาก Google Sheets สำเร็จ! (อัปเดตข้อมูลจำนวน: ${newPapers.length} กระดาษ, ${newRolls.length} ฟิล์มม้วน, ${newPostPress.length} งานหลังพิมพ์)`;
         succBox.style.display = 'block';
 
-        // Update banner text to show confirmation with exact timestamp
-        document.getElementById('sheetsSyncBanner').style.background = 'var(--success-soft)';
-        document.getElementById('sheetsSyncBanner').style.borderColor = 'var(--success-border)';
-        document.getElementById('sheetsSyncBanner').style.color = 'var(--success)';
-        document.getElementById('sheetsSyncBanner').innerHTML = `
+        const syncBanner = document.getElementById('sheetsSyncBanner');
+        syncBanner.style.background = 'var(--success-soft)';
+        syncBanner.style.borderColor = 'var(--success-border)';
+        syncBanner.style.color = 'var(--success)';
+        syncBanner.innerHTML = `
           <div>
             <span class="sample-badge" style="background: var(--success); color:#fff; border-color:var(--success);">Google Sheets Connected</span>
             ซิงค์ราคาวัตถุดิบและสูตรจาก Google Sheets สำเร็จเรียบร้อยแล้ว (อัปเดตล่าสุดเมื่อ: ${new Date().toLocaleTimeString('th-TH')} น.)
@@ -1445,11 +1445,11 @@
           <strong>เกิดข้อผิดพลาดในการเชื่อมต่อฐานข้อมูล Google Sheets:</strong><br>
           ${escapeHtml(err.message)}<br><br>
           <div style="font-size:12.5px; text-align:left; background:#fff; padding:10px; border-radius:6px; border:1px solid #fee2e2; margin-top:8px; color: var(--ink);">
-            <strong>💡 วิธีเผยแพร่ Google Sheets ของคุณให้หน้าเว็บดึงข้อมูลได้:</strong><br>
-            1. เปิด Google Sheets ของคุณ<br>
-            2. กดปุ่ม <strong>ไฟล์ (File)</strong> > <strong>แชร์ (Share)</strong> > <strong>เผยแพร่ไปยังเว็บ (Publish to the Web)</strong><br>
-            3. เลือกเผยแพร่ <strong>"ทั้งเอกสาร" (Entire Document)</strong> และเปลี่ยนรูปแบบเป็น <strong>"ค่าที่คั่นด้วยจุลภาค (.csv)"</strong> จากนั้นกดปุ่มเผยแพร่<br>
-            4. ระบบแอปจะดึงราคาไปประมวลผลคำนวณราคากลางโรงพิมพ์ได้ถูกต้อง 100%
+            <strong>💡 วิธีเผยแพร่ Google Sheets ให้หน้าเว็บดึงข้อมูลได้:</strong><br>
+            1. เปิด Google Sheets ของโรงพิมพ์<br>
+            2. ไปที่ <strong>ไฟล์ (File)</strong> &gt; <strong>แชร์ (Share)</strong> &gt; <strong>เผยแพร่ไปยังเว็บ (Publish to the Web)</strong><br>
+            3. เลือกเผยแพร่ <strong>"ทั้งเอกสาร" (Entire Document)</strong> ในรูปแบบ <strong>"ค่าที่คั่นด้วยจุลภาค (.csv)"</strong> และกดยืนยันเผยแพร่<br>
+            4. ระบบจะดึงราคาไปประมวลผลคำนวณราคากลางโรงพิมพ์ได้ถูกต้อง 100%
           </div>
         `;
         errBox.style.display = 'block';
@@ -1471,10 +1471,8 @@
       }
       const lines = text.split(/\r?\n/);
       const result = [];
-      if (lines.length === 0) return result;
+      if (lines.length === 0 || !lines[0]) return result;
       
-      // Safety check
-      if (!lines[0]) return result;
       const headers = lines[0].split(',').map(h => h.trim().replace(/^["']|["']$/g, '').toLowerCase());
       
       for (let i = 1; i < lines.length; i++) {
@@ -1561,11 +1559,10 @@
 
         const badge = document.getElementById('engineStatusBadge');
         badge.textContent = `⚡ คำนวณตามสูตรโรงพิมพ์ (${appConfig.printSystem.toUpperCase()})`;
-
         renderEstimateResult(inputs, calc);
       } catch (err) {
         console.error("Calculation crashed:", err);
-        errBox.textContent = 'เกิดข้อผิดพลาดขัดข้องในการคำนวณ (โปรดตรวจสอบความถูกต้องของชีตของคุณ): ' + err.message;
+        errBox.textContent = 'เกิดข้อผิดพลาดในการคำนวณ: ' + err.message;
         errBox.style.display = 'block';
       }
     }
@@ -1573,7 +1570,6 @@
     function renderEstimateResult(inputs, calc) {
       document.getElementById('resultSubtitle').textContent = `ชื่องาน: ${inputs.jobName} | จำนวน ${inputs.orderQty.toLocaleString()} ชิ้น | เทคโนโลยีพิมพ์: ${appConfig.printSystem.toUpperCase()} | พิมพ์ ${inputs.colorCount} สี`;
       
-      // KPIs
       document.getElementById('kpiUps').textContent = `${calc.bestUps} ชิ้น/รอบ`;
       document.getElementById('kpiUpsSub').textContent = calc.metaOrientationSub || `${calc.chosenCols} × ${calc.chosenRows} ชิ้น`;
       document.getElementById('kpiTotalSheets').textContent = calc.kpiSheetsValue;
@@ -1587,7 +1583,6 @@
       document.getElementById('kpiUnitPrice').textContent = `${calc.unitSellingPrice.toFixed(2)} บ./ชิ้น`;
       document.getElementById('kpiMarginSub').textContent = `บวกกำไรมาตรฐานขั้นต่ำ ${appConfig.marginPct}%`;
 
-      // Meta details
       document.getElementById('metaPaperSize').textContent = calc.materialSpecText;
       document.getElementById('metaPieceWithBleed').textContent = `${calc.effPieceW.toFixed(0)} × ${calc.effPieceL.toFixed(0)} มม. (รวมตัดตก ${appConfig.bleedInch} มม.)`;
       document.getElementById('metaOrientation').textContent = calc.metaOrientationText;
@@ -1595,10 +1590,8 @@
       document.getElementById('metaPressHours').textContent = `${calc.totalPressHours.toFixed(2)} ชม. (รวมตั้งเครื่อง ${appConfig.setupHours} ชม.)`;
       document.getElementById('metaEnergyKwh').textContent = `${calc.energyKwh.toFixed(1)} kWh (${appConfig.machineKw} kW)`;
 
-      // Draw SVG Visualizer
       drawSheetSvg(calc);
 
-      // Cost Breakdown Rows
       const tbody = document.getElementById('breakdownTableBody');
       const rows = [
         {
@@ -1618,7 +1611,7 @@
         },
         {
           title: '4. ' + calc.pressRunLabel,
-          formula: `ตั้งต้นแม่พิมพ์แรดรัน + ค่าใช้จ่ายผันแปรในการเดินเครื่องพิมพ์พิมพ์ผันตามปริมาณ`,
+          formula: `ตั้งต้นแม่พิมพ์แรดรัน + ค่าใช้จ่ายผันแปรในการเดินเครื่องพิมพ์ผันตามปริมาณ`,
           cost: calc.pressRunCost
         },
         {
@@ -1678,11 +1671,8 @@
     }
 
     document.getElementById('estimatorForm').addEventListener('submit', runCalculation);
-    
-    // Initialize layout
     setPrintSystem('offset');
-    
-    // Auto-sync Google Sheets on initial application startup
+
     setTimeout(() => {
       syncAllGoogleSheets();
     }, 1200);
