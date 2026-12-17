@@ -675,7 +675,7 @@
             <!-- Visual Layout Plan -->
             <div class="layout-visualizer-box">
               <div class="sheet-canvas-wrap">
-                <svg id="sheetLayoutSvg" width="190" height="135" viewBox="0 0 190 135" aria-label="แผนผังจำลองเลเอาต์แผ่นพิมพ์/ม้วนฟิล์ม"></svg>
+                <svg id="sheetLayoutSvg" width="200" height="135" viewBox="0 0 200 135" aria-label="แผนผังจำลองเลเอาต์แผ่นพิมพ์/ม้วนฟิล์ม"></svg>
                 <span style="font-size: 11.5px; color: var(--muted); margin-top: 6px;" id="svgCaption">แผนผังจำลองการจัดเลเอาต์</span>
               </div>
               <ul class="sheet-meta-list">
@@ -970,28 +970,28 @@
     function computeOffsetEstimate(inputs) {
       const paper = appConfig.papers.find(p => p.id === inputs.materialId) || appConfig.papers[0];
 
-      // กำหนดขนาดแผ่นพิมพ์ของงาน Offset อยู่ที่ 750 มม. x 530 มม.
+      // กำหนดขนาดแผ่นพิมพ์ของงาน Offset ให้เป็นสี่เหลี่ยมผืนผ้าแนวนอน (Landscape: ด้านกว้าง 750 มม. แนวนอน และด้านยาว 530 มม. แนวตั้ง)
       // หากขนาดวัตถุดิบใหญ่กว่านี้ จะถูกตัดเจียน (Cut down) ลงมาให้เท่ากับขนาดแผ่นพิมพ์พอดี
       let pressSheetW = 750;
       let pressSheetL = 530;
 
       const canCutTo750x530 = (paper.width >= 750 && paper.length >= 530) || (paper.width >= 530 && paper.length >= 750);
       if (!canCutTo750x530) {
-        pressSheetW = Math.min(paper.width, 750);
-        pressSheetL = Math.min(paper.length, 530);
+        pressSheetW = Math.max(paper.width, paper.length);
+        pressSheetL = Math.min(paper.width, paper.length);
       }
 
       const effPieceW = inputs.pieceWidth + appConfig.bleedInch;
       const effPieceL = inputs.pieceLength + appConfig.bleedInch;
-      const usableSheetW = Math.max(10, pressSheetW - appConfig.gripperInch);
-      const usableSheetL = pressSheetL;
+      const usableSheetW = Math.max(10, pressSheetW);
+      const usableSheetL = Math.max(10, pressSheetL - appConfig.gripperInch);
 
-      // Normal orientation
+      // Normal orientation (แนวปกติ)
       const colsNormal = Math.floor(usableSheetW / effPieceW);
       const rowsNormal = Math.floor(usableSheetL / effPieceL);
       const upsNormal = Math.max(0, colsNormal * rowsNormal);
 
-      // Rotated 90 deg orientation
+      // Rotated 90 deg orientation (หมุน 90 องศา)
       const colsRotated = Math.floor(usableSheetW / effPieceL);
       const rowsRotated = Math.floor(usableSheetL / effPieceW);
       const upsRotated = Math.max(0, colsRotated * rowsRotated);
@@ -1003,7 +1003,7 @@
 
       if (bestUps <= 0) {
         return {
-          error: `ขนาดชิ้นงานรวมระยะตัดตก (${effPieceW.toFixed(0)} มม. × ${effPieceL.toFixed(0)} มม.) ใหญ่เกินขนาดแผ่นพิมพ์ออฟเซต ${pressSheetW} × ${pressSheetL} มม. (หลังหักระยะขอบจับแล้ว)`
+          error: `ขนาดชิ้นงานรวมระยะตัดตก (${effPieceW.toFixed(0)} มม. × ${effPieceL.toFixed(0)} มม.) ใหญ่เกินขนาดแผ่นพิมพ์ออฟเซตแนวนอน ${pressSheetW} × ${pressSheetL} มม. (หลังหักระยะขอบจับแล้ว)`
         };
       }
 
@@ -1111,7 +1111,7 @@
         unitSellingPrice,
         materialRowTitle: '1. ค่ากระดาษพิมพ์แผ่นใหญ่',
         materialRowFormula: `${totalSheets.toLocaleString()} แผ่น × (${paper.pricePerReam.toLocaleString()} บ. ÷ ${paper.sheetsPerReam} แผ่น)`,
-        explanation: `พิมพ์ระบบ Offset บนแผ่นพิมพ์ขนาด ${pressSheetW}×${pressSheetL} มม. (ที่ตัดเจียนมาจากแผ่นใหญ่ ${paper.width}x${paper.length} มม.) ได้ทั้งหมด ${bestUps} Ups/แผ่นใหญ่ ใช้กระดาษรวมเผื่อเสีย ${totalSheets.toLocaleString()} แผ่นใหญ่ (${totalReams.toFixed(2)} รีม)`
+        explanation: `พิมพ์ระบบ Offset บนแผ่นพิมพ์แนวนอนขนาด ${pressSheetW}×${pressSheetL} มม. (ที่ตัดเจียนมาจากแผ่นใหญ่ ${paper.width}x${paper.length} มม.) ได้ทั้งหมด ${bestUps} Ups/แผ่นพิมพ์ ใช้กระดาษรวมเผื่อเสีย ${totalSheets.toLocaleString()} แผ่นใหญ่ (${totalReams.toFixed(2)} รีม)`
       };
     }
 
@@ -1212,7 +1212,7 @@
 
       return {
         materialName: roll.name,
-        materialSpecText: `ม้วนหน้ากว้างพิมพ์ ${printWebW} มม.${limitText} (รอบแม่พิมพ์ ${cylinderCircum} มม.)`,
+        materialSpecText: `ม้วนหน้ากว้างพิมพ์ ${printWebW} มม.${limitText} (รอบแม่พิมพ์ ${cylinderCircum} มม.)` : `ม้วนหน้ากว้างพิมพ์ ${printWebW} มม. (รอบแม่พิมพ์ ${cylinderCircum} มม.)`,
         netMaterialLabel: `ความยาวรวมพิมพ์ + เสีย`,
         netMaterialText: `${netMeters.toFixed(1)} + ${totalWasteMeters.toFixed(1)} เมตร`,
         kpiSheetsValue: `${totalWeightKg.toFixed(1)} กิโลกรัม`,
@@ -1254,34 +1254,37 @@
 
     function drawSheetSvg(calc) {
       const svg = document.getElementById('sheetLayoutSvg');
-      const maxW = 176;
+      const maxW = 186;
       const maxH = 120;
       if (appConfig.printSystem === 'offset') {
-        const paperLength = calc.paperLength || 750;
-        const paperWidth = calc.paperWidth || 530;
-        const scale = Math.min(maxW / paperLength, maxH / paperWidth);
-        const drawL = paperLength * scale;
-        const drawW = paperWidth * scale;
-        const offsetX = (190 - drawL) / 2;
-        const offsetY = (135 - drawW) / 2;
+        // ให้แสดงผลแผ่นพิมพ์ออฟเซตเป็นสี่เหลี่ยมผืนผ้าแนวนอนเสมอ (Landscape: กว้าง 750 มม. x สูง 530 มม.)
+        const sheetW = Math.max(calc.paperWidth || 750, calc.paperLength || 530); // 750 มม. แนวนอน
+        const sheetH = Math.min(calc.paperWidth || 750, calc.paperLength || 530); // 530 มม. แนวตั้ง
+        const scale = Math.min(maxW / sheetW, maxH / sheetH);
+        const drawW = sheetW * scale;
+        const drawH = sheetH * scale;
+        const offsetX = (200 - drawW) / 2;
+        const offsetY = (135 - drawH) / 2;
         const gripperH = appConfig.gripperInch * scale;
         const pieceW = (calc.isRotated ? calc.effPieceL : calc.effPieceW) * scale;
-        const pieceL = (calc.isRotated ? calc.effPieceW : calc.effPieceL) * scale;
+        const pieceH = (calc.isRotated ? calc.effPieceW : calc.effPieceL) * scale;
+
         let rects = `
-          <rect x="${offsetX}" y="${offsetY}" width="${drawL}" height="${drawW}" fill="#f8fafc" stroke="#475569" stroke-width="1.5" rx="2"/>
-          <rect x="${offsetX}" y="${offsetY + drawW - gripperH}" width="${drawL}" height="${gripperH}" fill="#fee2e2" />
+          <rect x="${offsetX}" y="${offsetY}" width="${drawW}" height="${drawH}" fill="#f8fafc" stroke="#475569" stroke-width="1.5" rx="2"/>
+          <rect x="${offsetX}" y="${offsetY + drawH - gripperH}" width="${drawW}" height="${gripperH}" fill="#fee2e2" />
         `;
-        for (let r = 0; r < calc.chosenRows; r++) {
-          for (let c = 0; c < calc.chosenCols; c++) {
-            const px = offsetX + 2 + (r * pieceL);
-            const py = offsetY + 2 + (c * pieceW);
-            if (px + pieceL <= offsetX + drawL + 1 && py + pieceW <= offsetY + drawW - gripperH + 1) {
-              rects += `<rect x="${px}" y="${py}" width="${Math.max(2, pieceL - 1.5)}" height="${Math.max(2, pieceW - 1.5)}" fill="#dbeafe" stroke="#1e40af" stroke-width="0.9"/>`;
+
+        for (let c = 0; c < calc.chosenCols; c++) {
+          for (let r = 0; r < calc.chosenRows; r++) {
+            const px = offsetX + 2 + (c * pieceW);
+            const py = offsetY + 2 + (r * pieceH);
+            if (px + pieceW <= offsetX + drawW + 1 && py + pieceH <= offsetY + drawH - gripperH + 1) {
+              rects += `<rect x="${px}" y="${py}" width="${Math.max(2, pieceW - 1.5)}" height="${Math.max(2, pieceH - 1.5)}" fill="#dbeafe" stroke="#1e40af" stroke-width="0.9"/>`;
             }
           }
         }
         svg.innerHTML = rects;
-        document.getElementById('svgCaption').textContent = `แผ่นพิมพ์ Offset ขนาด 750x530 มม. (แถบชมพูคือ Gripper)`;
+        document.getElementById('svgCaption').textContent = `แผ่นพิมพ์ Offset แนวนอน ${sheetW}×${sheetH} มม. (แถบชมพูคือ Gripper ${appConfig.gripperInch} มม.)`;
       } else {
         const rollWidth = calc.rollWidth || 762;
         const cylinderCircum = calc.cylinderCircum || 550;
@@ -1289,7 +1292,7 @@
         const scale = Math.min(maxW / visualLength, maxH / rollWidth);
         const drawL = visualLength * scale;
         const drawW = rollWidth * scale;
-        const offsetX = (190 - drawL) / 2;
+        const offsetX = (200 - drawL) / 2;
         const offsetY = (135 - drawW) / 2;
         let rollPaths = `
           <rect x="${offsetX}" y="${offsetY}" width="${drawL}" height="${drawW}" fill="#f1f5f9" stroke="#0284c7" stroke-dasharray="3 3" stroke-width="1.2" rx="0"/>
