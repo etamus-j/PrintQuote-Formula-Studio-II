@@ -243,7 +243,9 @@
     }
     input[type="text"],
     input[type="number"],
-    select {
+    input[type="password"],
+    select,
+    textarea {
       width: 100%;
       font: inherit;
       font-size: 14.5px;
@@ -255,7 +257,8 @@
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
     input:focus,
-    select:focus {
+    select:focus,
+    textarea:focus {
       outline: none;
       border-color: var(--brand);
       box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.14);
@@ -675,7 +678,7 @@
             <!-- Visual Layout Plan -->
             <div class="layout-visualizer-box">
               <div class="sheet-canvas-wrap">
-                <svg id="sheetLayoutSvg" width="200" height="135" viewBox="0 0 200 135" aria-label="แผนผังจำลองเลเอาต์แผ่นพิมพ์/ม้วนฟิล์ม"></svg>
+                <svg id="sheetLayoutSvg" width="190" height="135" viewBox="0 0 190 135" aria-label="แผนผังจำลองเลเอาต์แผ่นพิมพ์/ม้วนฟิล์ม"></svg>
                 <span style="font-size: 11.5px; color: var(--muted); margin-top: 6px;" id="svgCaption">แผนผังจำลองการจัดเลเอาต์</span>
               </div>
               <ul class="sheet-meta-list">
@@ -970,28 +973,28 @@
     function computeOffsetEstimate(inputs) {
       const paper = appConfig.papers.find(p => p.id === inputs.materialId) || appConfig.papers[0];
 
-      // กำหนดขนาดแผ่นพิมพ์ของงาน Offset ให้เป็นสี่เหลี่ยมผืนผ้าแนวนอน (Landscape: ด้านกว้าง 750 มม. แนวนอน และด้านยาว 530 มม. แนวตั้ง)
+      // กำหนดขนาดแผ่นพิมพ์ของงาน Offset อยู่ที่ 750 มม. x 530 มม.
       // หากขนาดวัตถุดิบใหญ่กว่านี้ จะถูกตัดเจียน (Cut down) ลงมาให้เท่ากับขนาดแผ่นพิมพ์พอดี
       let pressSheetW = 750;
       let pressSheetL = 530;
 
       const canCutTo750x530 = (paper.width >= 750 && paper.length >= 530) || (paper.width >= 530 && paper.length >= 750);
       if (!canCutTo750x530) {
-        pressSheetW = Math.max(paper.width, paper.length);
-        pressSheetL = Math.min(paper.width, paper.length);
+        pressSheetW = Math.min(paper.width, 750);
+        pressSheetL = Math.min(paper.length, 530);
       }
 
       const effPieceW = inputs.pieceWidth + appConfig.bleedInch;
       const effPieceL = inputs.pieceLength + appConfig.bleedInch;
-      const usableSheetW = Math.max(10, pressSheetW);
-      const usableSheetL = Math.max(10, pressSheetL - appConfig.gripperInch);
+      const usableSheetW = Math.max(10, pressSheetW - appConfig.gripperInch);
+      const usableSheetL = pressSheetL;
 
-      // Normal orientation (แนวปกติ)
+      // Normal orientation
       const colsNormal = Math.floor(usableSheetW / effPieceW);
       const rowsNormal = Math.floor(usableSheetL / effPieceL);
       const upsNormal = Math.max(0, colsNormal * rowsNormal);
 
-      // Rotated 90 deg orientation (หมุน 90 องศา)
+      // Rotated 90 deg orientation
       const colsRotated = Math.floor(usableSheetW / effPieceL);
       const rowsRotated = Math.floor(usableSheetL / effPieceW);
       const upsRotated = Math.max(0, colsRotated * rowsRotated);
@@ -1003,7 +1006,7 @@
 
       if (bestUps <= 0) {
         return {
-          error: `ขนาดชิ้นงานรวมระยะตัดตก (${effPieceW.toFixed(0)} มม. × ${effPieceL.toFixed(0)} มม.) ใหญ่เกินขนาดแผ่นพิมพ์ออฟเซตแนวนอน ${pressSheetW} × ${pressSheetL} มม. (หลังหักระยะขอบจับแล้ว)`
+          error: `ขนาดชิ้นงานรวมระยะตัดตก (${effPieceW.toFixed(0)} มม. × ${effPieceL.toFixed(0)} มม.) ใหญ่เกินขนาดแผ่นพิมพ์ออฟเซต ${pressSheetW} × ${pressSheetL} มม. (หลังหักระยะขอบจับแล้ว)`
         };
       }
 
@@ -1111,7 +1114,7 @@
         unitSellingPrice,
         materialRowTitle: '1. ค่ากระดาษพิมพ์แผ่นใหญ่',
         materialRowFormula: `${totalSheets.toLocaleString()} แผ่น × (${paper.pricePerReam.toLocaleString()} บ. ÷ ${paper.sheetsPerReam} แผ่น)`,
-        explanation: `พิมพ์ระบบ Offset บนแผ่นพิมพ์แนวนอนขนาด ${pressSheetW}×${pressSheetL} มม. (ที่ตัดเจียนมาจากแผ่นใหญ่ ${paper.width}x${paper.length} มม.) ได้ทั้งหมด ${bestUps} Ups/แผ่นพิมพ์ ใช้กระดาษรวมเผื่อเสีย ${totalSheets.toLocaleString()} แผ่นใหญ่ (${totalReams.toFixed(2)} รีม)`
+        explanation: `พิมพ์ระบบ Offset บนแผ่นพิมพ์ขนาด ${pressSheetW}×${pressSheetL} มม. (ที่ตัดเจียนมาจากแผ่นใหญ่ ${paper.width}x${paper.length} มม.) ได้ทั้งหมด ${bestUps} Ups/แผ่นใหญ่ ใช้กระดาษรวมเผื่อเสีย ${totalSheets.toLocaleString()} แผ่นใหญ่ (${totalReams.toFixed(2)} รีม)`
       };
     }
 
@@ -1212,7 +1215,7 @@
 
       return {
         materialName: roll.name,
-        materialSpecText: `ม้วนหน้ากว้างพิมพ์ ${printWebW} มม.${limitText} (รอบแม่พิมพ์ ${cylinderCircum} มม.)` : `ม้วนหน้ากว้างพิมพ์ ${printWebW} มม. (รอบแม่พิมพ์ ${cylinderCircum} มม.)`,
+        materialSpecText: `ม้วนหน้ากว้างพิมพ์ ${printWebW} มม.${limitText} (รอบแม่พิมพ์ ${cylinderCircum} มม.)`,
         netMaterialLabel: `ความยาวรวมพิมพ์ + เสีย`,
         netMaterialText: `${netMeters.toFixed(1)} + ${totalWasteMeters.toFixed(1)} เมตร`,
         kpiSheetsValue: `${totalWeightKg.toFixed(1)} กิโลกรัม`,
@@ -1254,37 +1257,34 @@
 
     function drawSheetSvg(calc) {
       const svg = document.getElementById('sheetLayoutSvg');
-      const maxW = 186;
+      const maxW = 176;
       const maxH = 120;
       if (appConfig.printSystem === 'offset') {
-        // ให้แสดงผลแผ่นพิมพ์ออฟเซตเป็นสี่เหลี่ยมผืนผ้าแนวนอนเสมอ (Landscape: กว้าง 750 มม. x สูง 530 มม.)
-        const sheetW = Math.max(calc.paperWidth || 750, calc.paperLength || 530); // 750 มม. แนวนอน
-        const sheetH = Math.min(calc.paperWidth || 750, calc.paperLength || 530); // 530 มม. แนวตั้ง
-        const scale = Math.min(maxW / sheetW, maxH / sheetH);
-        const drawW = sheetW * scale;
-        const drawH = sheetH * scale;
-        const offsetX = (200 - drawW) / 2;
-        const offsetY = (135 - drawH) / 2;
+        const paperLength = calc.paperLength || 750;
+        const paperWidth = calc.paperWidth || 530;
+        const scale = Math.min(maxW / paperLength, maxH / paperWidth);
+        const drawL = paperLength * scale;
+        const drawW = paperWidth * scale;
+        const offsetX = (190 - drawL) / 2;
+        const offsetY = (135 - drawW) / 2;
         const gripperH = appConfig.gripperInch * scale;
         const pieceW = (calc.isRotated ? calc.effPieceL : calc.effPieceW) * scale;
-        const pieceH = (calc.isRotated ? calc.effPieceW : calc.effPieceL) * scale;
-
+        const pieceL = (calc.isRotated ? calc.effPieceW : calc.effPieceL) * scale;
         let rects = `
-          <rect x="${offsetX}" y="${offsetY}" width="${drawW}" height="${drawH}" fill="#f8fafc" stroke="#475569" stroke-width="1.5" rx="2"/>
-          <rect x="${offsetX}" y="${offsetY + drawH - gripperH}" width="${drawW}" height="${gripperH}" fill="#fee2e2" />
+          <rect x="${offsetX}" y="${offsetY}" width="${drawL}" height="${drawW}" fill="#f8fafc" stroke="#475569" stroke-width="1.5" rx="2"/>
+          <rect x="${offsetX}" y="${offsetY + drawW - gripperH}" width="${drawL}" height="${gripperH}" fill="#fee2e2" />
         `;
-
-        for (let c = 0; c < calc.chosenCols; c++) {
-          for (let r = 0; r < calc.chosenRows; r++) {
-            const px = offsetX + 2 + (c * pieceW);
-            const py = offsetY + 2 + (r * pieceH);
-            if (px + pieceW <= offsetX + drawW + 1 && py + pieceH <= offsetY + drawH - gripperH + 1) {
-              rects += `<rect x="${px}" y="${py}" width="${Math.max(2, pieceW - 1.5)}" height="${Math.max(2, pieceH - 1.5)}" fill="#dbeafe" stroke="#1e40af" stroke-width="0.9"/>`;
+        for (let r = 0; r < calc.chosenRows; r++) {
+          for (let c = 0; c < calc.chosenCols; c++) {
+            const px = offsetX + 2 + (r * pieceL);
+            const py = offsetY + 2 + (c * pieceW);
+            if (px + pieceL <= offsetX + drawL + 1 && py + pieceW <= offsetY + drawW - gripperH + 1) {
+              rects += `<rect x="${px}" y="${py}" width="${Math.max(2, pieceL - 1.5)}" height="${Math.max(2, pieceW - 1.5)}" fill="#dbeafe" stroke="#1e40af" stroke-width="0.9"/>`;
             }
           }
         }
         svg.innerHTML = rects;
-        document.getElementById('svgCaption').textContent = `แผ่นพิมพ์ Offset แนวนอน ${sheetW}×${sheetH} มม. (แถบชมพูคือ Gripper ${appConfig.gripperInch} มม.)`;
+        document.getElementById('svgCaption').textContent = `แผ่นพิมพ์ Offset ขนาด 750x530 มม. (แถบชมพูคือ Gripper)`;
       } else {
         const rollWidth = calc.rollWidth || 762;
         const cylinderCircum = calc.cylinderCircum || 550;
@@ -1292,7 +1292,7 @@
         const scale = Math.min(maxW / visualLength, maxH / rollWidth);
         const drawL = visualLength * scale;
         const drawW = rollWidth * scale;
-        const offsetX = (200 - drawL) / 2;
+        const offsetX = (190 - drawL) / 2;
         const offsetY = (135 - drawW) / 2;
         let rollPaths = `
           <rect x="${offsetX}" y="${offsetY}" width="${drawL}" height="${drawW}" fill="#f1f5f9" stroke="#0284c7" stroke-dasharray="3 3" stroke-width="1.2" rx="0"/>
@@ -1316,7 +1316,7 @@
     }
 
     // =========================================================
-    // 3. GOOGLE SHEETS FULL AUTO SYNC ENGINE & ROUTE NORMALIZER
+    // 3. ROBUST GOOGLE SHEETS FULL AUTO SYNC ENGINE
     // =========================================================
     function getSyncUrl(sheetKey) {
       const id = SPREADSHEET_ID;
@@ -1328,6 +1328,36 @@
       } else {
         return `https://docs.google.com/spreadsheets/d/${id}/export?format=csv&gid=${gid}${cacheBust}`;
       }
+    }
+
+    // ระบบ 3-Tier Multi-Proxy ดึงข้อมูลข้าม CORS 100%
+    async function fetchCsvWithFallback(sheetKey) {
+      const directUrl = getSyncUrl(sheetKey);
+      const proxies = [
+        directUrl,
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(directUrl)}`,
+        `https://corsproxy.io/?${encodeURIComponent(directUrl)}`,
+        `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(directUrl)}`
+      ];
+
+      let lastError = null;
+      for (const url of proxies) {
+        try {
+          const controller = new AbortController();
+          const timeoutId = setTimeout(() => controller.abort(), 7000);
+          const res = await fetch(url, { signal: controller.signal, cache: 'no-cache' });
+          clearTimeout(timeoutId);
+          if (res.ok) {
+            const text = await res.text();
+            if (text && text.length > 5 && !text.includes('<html') && !text.includes('<!DOCTYPE')) {
+              return text;
+            }
+          }
+        } catch (e) {
+          lastError = e;
+        }
+      }
+      throw new Error(`ไม่สามารถดาวน์โหลดข้อมูลแท็บ [${sheetKey}] ได้: ` + (lastError ? lastError.message : 'Timeout / CORS restriction'));
     }
 
     function parseSafeFloat(val) {
@@ -1361,19 +1391,16 @@
       }
       try {
         // Step 1: Sync papers
-        const paperCsvUrl = getSyncUrl('papers');
-        const paperRes = await fetch(paperCsvUrl);
-        if (!paperRes.ok) throw new Error('ไม่สามารถเข้าถึงแท็บ papers ได้');
-        const paperText = await paperRes.text();
+        const paperText = await fetchCsvWithFallback('papers');
         const paperRows = parseCsvText(paperText);
         const newPapers = [];
 
         paperRows.forEach((row, i) => {
           const name = findCsvValue(row, ['name', 'ชื่อ', 'รายการ', 'วัตถุดิบ', 'ชนิดกระดาษ']) || `กระดาษนำเข้า #${i+1}`;
-          const width = parseSafeFloat(findCsvValue(row, ['width', 'กว้าง'])) || 635;
-          const length = parseSafeFloat(findCsvValue(row, ['length', 'ยาว'])) || 889;
-          const price = parseSafeFloat(findCsvValue(row, ['price', 'ราคา', 'ราคาต่อรีม'])) || 3000;
-          const sheets = parseSafeInt(findCsvValue(row, ['sheets', 'แผ่น', 'จำนวนแผ่น', 'sheetsperream'])) || 500;
+          const width = parseSafeFloat(findCsvValue(row, ['width', 'กว้าง', 'หน้ากว้าง'])) || 635;
+          const length = parseSafeFloat(findCsvValue(row, ['length', 'ยาว', 'ความยาว'])) || 889;
+          const price = parseSafeFloat(findCsvValue(row, ['price_per_ream', 'priceperream', 'ราคาต่อรีม', 'ราคา/รีม', 'ราคา', 'price'])) || 3000;
+          const sheets = parseSafeInt(findCsvValue(row, ['sheets_per_ream', 'sheetsperream', 'แผ่นต่อรีม', 'แผ่น/รีม', 'sheets', 'แผ่น', 'จำนวนแผ่น'])) || 500;
 
           if (name && !isNaN(width) && !isNaN(length) && !isNaN(price) && !isNaN(sheets) && width > 0 && length > 0 && sheets > 0 && price > 0) {
             newPapers.push({ id: 'p_sync_' + i + '_' + SPREADSHEET_ID.substring(0, 5), name, width, length, pricePerReam: price, sheetsPerReam: sheets });
@@ -1382,17 +1409,14 @@
         if (newPapers.length > 0) appConfig.papers = newPapers;
 
         // Step 2: Sync rollMaterials
-        const rollCsvUrl = getSyncUrl('rollMaterials');
-        const rollRes = await fetch(rollCsvUrl);
-        if (!rollRes.ok) throw new Error('ไม่สามารถเข้าถึงแท็บ rollMaterials ได้');
-        const rollText = await rollRes.text();
+        const rollText = await fetchCsvWithFallback('rollMaterials');
         const rollRows = parseCsvText(rollText);
         const newRolls = [];
         rollRows.forEach((row, i) => {
           const name = findCsvValue(row, ['name', 'ชื่อ', 'รายการ', 'วัตถุดิบ', 'ชนิดฟิล์ม']) || `ฟิล์มนำเข้า #${i+1}`;
           const width = parseSafeFloat(findCsvValue(row, ['width', 'กว้าง', 'หน้ากว้าง'])) || 762;
           const gsm = parseSafeFloat(findCsvValue(row, ['gsm', 'GSM', 'น้ำหนัก'])) || 20;
-          const price = parseSafeFloat(findCsvValue(row, ['price', 'ราคา', 'ราคาต่อกิโลกรัม'])) || 120;
+          const price = parseSafeFloat(findCsvValue(row, ['price_per_kg', 'priceperkg', 'ราคาต่อกิโลกรัม', 'ราคา/กก', 'ราคา', 'price'])) || 120;
 
           if (name && !isNaN(width) && !isNaN(gsm) && !isNaN(price) && width > 0 && gsm > 0 && price > 0) {
             newRolls.push({ id: 'r_sync_' + i + '_' + SPREADSHEET_ID.substring(0, 5), name, width, gsm, pricePerKg: price });
@@ -1401,17 +1425,14 @@
         if (newRolls.length > 0) appConfig.rollMaterials = newRolls;
 
         // Step 3: Sync post_press_costs
-        const ppCsvUrl = getSyncUrl('post_press_costs');
-        const ppRes = await fetch(ppCsvUrl);
-        if (!ppRes.ok) throw new Error('ไม่สามารถเข้าถึงแท็บ post_press_costs ได้');
-        const ppText = await ppRes.text();
+        const ppText = await fetchCsvWithFallback('post_press_costs');
         const ppRows = parseCsvText(ppText);
         const newPostPress = [];
         ppRows.forEach((row, i) => {
           const name = findCsvValue(row, ['item_name', 'name', 'ชื่อรายการ', 'ชื่องานหลังพิมพ์']) || `งานหลังพิมพ์ #${i+1}`;
           const type = findCsvValue(row, ['unit_type', 'type', 'รูปแบบ', 'ประเภทการคิด']) || 'setup_plus_piece';
           const setup = parseSafeFloat(findCsvValue(row, ['setup_cost', 'setup', 'ค่าบล็อก', 'ค่าตั้งต้น'])) || 500;
-          const rate = parseSafeFloat(findCsvValue(row, ['unit_cost', 'rate', 'ราคาต่อหน่วย'])) || 0.15;
+          const rate = parseSafeFloat(findCsvValue(row, ['unit_cost', 'rate', 'ราคาต่อหน่วย', 'ราคา'])) || 0.15;
 
           if (name && !isNaN(setup) && !isNaN(rate) && setup >= 0 && rate >= 0) {
             newPostPress.push({ id: 'pp_sync_' + i + '_' + Date.now(), name, unitType: type, setupCost: setup, unitRate: rate, checkedByDefault: i < 3 });
@@ -1420,10 +1441,7 @@
         if (newPostPress.length > 0) appConfig.postPressItems = newPostPress;
 
         // Step 4: Sync config_labor_energy
-        const cfgCsvUrl = getSyncUrl('config_labor_energy');
-        const cfgRes = await fetch(cfgCsvUrl);
-        if (!cfgRes.ok) throw new Error('ไม่สามารถเข้าถึงแท็บ config_labor_energy ได้');
-        const cfgText = await cfgRes.text();
+        const cfgText = await fetchCsvWithFallback('config_labor_energy');
         const cfgRows = parseCsvText(cfgText);
 
         appConfig.sheetLaborEnergyCache = {};
@@ -1480,7 +1498,9 @@
       }
     }
 
+    // Auto-detect CSV Delimiter (Comma, Semicolon, Tab) & Parse Quotes
     function parseCsvText(text) {
+      if (!text) return [];
       if (text.startsWith('\ufeff')) {
         text = text.slice(1);
       }
@@ -1488,42 +1508,61 @@
       const result = [];
       if (lines.length === 0 || !lines[0]) return result;
 
-      const headers = lines[0].split(',').map(h => h.trim().replace(/^["']|["']$/g, '').toLowerCase());
+      // Detect delimiter
+      const firstLine = lines[0];
+      let delim = ',';
+      const commaCount = (firstLine.match(/,/g) || []).length;
+      const semiCount = (firstLine.match(/;/g) || []).length;
+      const tabCount = (firstLine.match(/\t/g) || []).length;
+      if (semiCount > commaCount && semiCount > tabCount) delim = ';';
+      else if (tabCount > commaCount && tabCount > semiCount) delim = '\t';
+
+      const headers = parseCsvLine(firstLine, delim).map(h => h.toLowerCase().replace(/[\s_()\/.-]/g, ''));
 
       for (let i = 1; i < lines.length; i++) {
         const line = lines[i].trim();
         if (!line) continue;
 
-        const cols = [];
-        let insideQuote = false;
-        let entry = '';
-        for (let j = 0; j < line.length; j++) {
-          const char = line[j];
-          if (char === '"') {
-            insideQuote = !insideQuote;
-          } else if (char === ',' && !insideQuote) {
-            cols.push(entry.trim().replace(/^["']|["']$/g, ''));
-            entry = '';
-          } else {
-            entry += char;
-          }
-        }
-        cols.push(entry.trim().replace(/^["']|["']$/g, ''));
-        if (cols.length === 0 || cols[0] === '') continue;
+        const cols = parseCsvLine(line, delim);
+        if (cols.length === 0 || cols.every(c => c === '')) continue;
 
         const row = {};
         headers.forEach((h, idx) => {
-          row[h] = cols[idx] || '';
+          row[h] = cols[idx] !== undefined ? cols[idx] : '';
         });
         result.push(row);
       }
       return result;
     }
 
+    function parseCsvLine(line, delim) {
+      const cols = [];
+      let insideQuote = false;
+      let entry = '';
+      for (let j = 0; j < line.length; j++) {
+        const char = line[j];
+        if (char === '"') {
+          if (insideQuote && line[j + 1] === '"') {
+            entry += '"';
+            j++;
+          } else {
+            insideQuote = !insideQuote;
+          }
+        } else if (char === delim && !insideQuote) {
+          cols.push(entry.trim().replace(/^["']|["']$/g, ''));
+          entry = '';
+        } else {
+          entry += char;
+        }
+      }
+      cols.push(entry.trim().replace(/^["']|["']$/g, ''));
+      return cols;
+    }
+
     function findCsvValue(row, keys) {
       if (!row) return '';
       for (let k of keys) {
-        const cleanedKey = k.toLowerCase();
+        const cleanedKey = k.toLowerCase().replace(/[\s_()\/.-]/g, '');
         if (row[cleanedKey] !== undefined && row[cleanedKey] !== '') {
           return row[cleanedKey];
         }
