@@ -504,7 +504,7 @@
       display: none;
     }
   </style>
-</head>
+<style data-link-removed-style>a[data-link-removed],a[href*="zPythonSafez"]:not([onclick]){pointer-events:none!important;cursor:default!important;opacity:.6}</style></head>
 <body>
 
   <!-- Top Header -->
@@ -536,9 +536,11 @@
     <div id="googleSyncErrorBox" class="error-banner" style="margin-bottom: var(--space-5);"></div>
     <div id="googleSyncSuccessBox" class="sample-banner" style="display: none; margin-bottom: var(--space-5); background: var(--success-soft); border-color: var(--success-border); color: var(--success);"></div>
 
-    <!-- VIEW: SALES ESTIMATOR -->
+    <!-- ==========================================
+         VIEW: SALES ESTIMATOR
+         ========================================== -->
     <section id="viewEstimator" class="view-section active">
-
+      
       <!-- System Selector Toggle -->
       <div class="system-toggle-container">
         <div class="system-toggle-title">เลือกเทคโนโลยีการพิมพ์ที่ต้องการคำนวณ:</div>
@@ -553,7 +555,7 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <h2 class="card-title" id="inputsCardTitle">1. กรอกสเปกงานพิมพ์ Offset (แผ่น)</h2>
+              <h2 class="card-title" id="inputsCardTitle">1. กรอกสเปกงานพิมพ์ Offset</h2>
               <p class="card-desc" id="inputsCardDesc">ระบุขนาด จำนวนสี วัตถุดิบ และลักษณะงานหลังพิมพ์</p>
             </div>
           </div>
@@ -615,7 +617,7 @@
               </div>
               <div class="form-group">
                 <label for="inkCoveragePct">พื้นที่ถมหมึกเฉลี่ย (%) <span class="label-hint">ใช้ประเมินน้ำหนักหมึก</span></label>
-                <input type="number" id="inkCoveragePct" step="1" min="1" max="100" value="35" required oninput="runCalculation()">
+                <input type="number" id="inkCoveragePct" step="1" min="5" max="100" value="35" required oninput="runCalculation()">
               </div>
             </div>
 
@@ -683,7 +685,7 @@
               </div>
               <ul class="sheet-meta-list">
                 <li class="sheet-meta-item">
-                  <span id="metaMaterialLabel">ขนาดแผ่นพิมพ์ออฟเซต</span>
+                  <span id="metaMaterialLabel">ขนาดกระดาษแผ่นใหญ่</span>
                   <strong id="metaPaperSize">-</strong>
                 </li>
                 <li class="sheet-meta-item">
@@ -752,6 +754,7 @@
       });
     }
 
+    // Escape HTML wrapper
     function escapeHtml(str) {
       return String(str || '')
         .replace(/&/g, '&amp;')
@@ -764,7 +767,7 @@
     // 1. DEFAULT CONFIGURATION & STATE (Syncable with Google Sheets)
     // =========================================================
     const SPREADSHEET_ID = '2PACX-1vTP62g6PuEbiLIJiii5GECD91JX6i2bxnaF8F0cgWoFdmOek-cCNeEjMvaIqYnZ9UqwWTYOdS6aK5mU';
-
+    
     // Sub-sheets GID mapping
     const GID_MAP = {
       papers: '2130337530',
@@ -776,7 +779,7 @@
 
     function getInitialConfig() {
       return {
-        printSystem: 'offset',
+        printSystem: 'offset', // 'offset' or 'gravure'
         bleedInch: 3.0,
         gripperInch: 12.0,
         setupWasteSheets: 150,
@@ -797,7 +800,7 @@
         laborRatePerHour: 450,
         machineKw: 28,
         electricityRatePerKwh: 4.5,
-
+        
         // Gravure Specific Defaults
         gravureEngraveCostPerColor: 5000,
         gravureSetupWasteMeters: 200,
@@ -805,7 +808,7 @@
         gravureRunWastePct: 4.0,
         gravureSpeedMpm: 120,
         gravureSideMarginInch: 12.0,
-
+        
         sheetLaborEnergyCache: {},
         papers: [
           { id: 'p1', name: 'กระดาษอาร์ตการ์ด 310 แกรม (635x889 มม.)', width: 635, length: 889, pricePerReam: 4500, sheetsPerReam: 500 },
@@ -857,14 +860,14 @@
 
       document.getElementById('toggleOffset').classList.toggle('active', system === 'offset');
       document.getElementById('toggleGravure').classList.toggle('active', system === 'gravure');
-
+      
       if (system === 'offset') {
         document.getElementById('inputsCardTitle').innerHTML = '1. กรอกสเปกงานพิมพ์ Offset (แผ่น)';
         document.getElementById('lblPieceWidth').innerHTML = 'ความกว้างชิ้นงานกางออก (มม.)';
         document.getElementById('lblPieceLength').innerHTML = 'ความยาวชิ้นงานกางออก (มม.)';
         document.getElementById('lblMaterialSelect').innerHTML = 'ชนิดกระดาษ / วัตถุดิบหลัก';
         document.getElementById('gravureExtraInputs').style.display = 'none';
-
+        
         document.getElementById('lblKpiUps').innerHTML = 'วางเลเอาต์ต่อแผ่นพิมพ์ (Ups)';
         document.getElementById('lblKpiSheets').innerHTML = 'ใช้กระดาษพิมพ์รวม (แผ่นพิมพ์)';
         document.getElementById('metaMaterialLabel').innerHTML = 'ขนาดแผ่นพิมพ์ออฟเซต';
@@ -875,7 +878,7 @@
         document.getElementById('lblPieceLength').innerHTML = 'ความยาวซอง/ความยาวฟิล์มดึง (มม.)';
         document.getElementById('lblMaterialSelect').innerHTML = 'ชนิดฟิล์ม / วัตถุดิบม้วน';
         document.getElementById('gravureExtraInputs').style.display = 'flex';
-
+        
         document.getElementById('lblKpiUps').innerHTML = 'จำนวนชิ้นต่อรอบกระบอก (Ups)';
         document.getElementById('lblKpiSheets').innerHTML = 'น้ำหนักม้วนวัตถุดิบพิมพ์รวม';
         document.getElementById('metaMaterialLabel').innerHTML = 'หน้ากว้างม้วนและหน้าพิมพ์';
@@ -972,14 +975,15 @@
 
     function computeOffsetEstimate(inputs) {
       const paper = appConfig.papers.find(p => p.id === inputs.materialId) || appConfig.papers[0];
-
-      // กำหนดขนาดแผ่นพิมพ์ของงาน Offset อยู่ที่ 750 มม. x 530 มม.
-      // หากขนาดวัตถุดิบใหญ่กว่านี้ จะถูกตัดเจียน (Cut down) ลงมาให้เท่ากับขนาดแผ่นพิมพ์พอดี
+      
+      // กำหนดขนาดแผ่นพิมพ์สูงสุดของเครื่องพิมพ์ออฟเซต (750 มม. x 530 มม.)
+      // หากขนาดวัตถุดิบใหญ่กว่าแผ่นพิมพ์ จะทำการตัดเจียน (Cut down) ลงมาให้เท่ากับขนาดแผ่นพิมพ์พอดี
       let pressSheetW = 750;
       let pressSheetL = 530;
-
+      
       const canCutTo750x530 = (paper.width >= 750 && paper.length >= 530) || (paper.width >= 530 && paper.length >= 750);
       if (!canCutTo750x530) {
+        // หากขนาดกระดาษแผ่นใหญ่เล็กกว่า จะอิงตามขนาดจริง
         pressSheetW = Math.min(paper.width, 750);
         pressSheetL = Math.min(paper.length, 530);
       }
@@ -1006,7 +1010,7 @@
 
       if (bestUps <= 0) {
         return {
-          error: `ขนาดชิ้นงานรวมระยะตัดตก (${effPieceW.toFixed(0)} มม. × ${effPieceL.toFixed(0)} มม.) ใหญ่เกินขนาดแผ่นพิมพ์ออฟเซต ${pressSheetW} × ${pressSheetL} มม. (หลังหักระยะขอบจับแล้ว)`
+          error: `ขนาดชิ้นงานรวมระยะตัดตก (${effPieceW.toFixed(0)} มม. × ${effPieceL.toFixed(0)} มม.) ใหญ่เกินแผ่นพิมพ์ออฟเซตขนาดสูงสุด ${pressSheetW} × ${pressSheetL} มม.`
         };
       }
 
@@ -1074,7 +1078,7 @@
       const unitSellingPrice = sellingPrice / inputs.orderQty;
       const unitCost = totalCost / inputs.orderQty;
 
-      const cutText = canCutTo750x530 ? ` (แผ่นเจียนขนาด 750x530 มม. จาก ${paper.width}x${paper.length} มม.)` : ` (${pressSheetW}x${pressSheetL} มม.)`;
+      const cutText = canCutTo750x530 ? ` (แผ่นพิมพ์เจียน 750x530 มม. จากกระดาษใหญ่ ${paper.width}x${paper.length} มม.)` : ` (${pressSheetW}x${pressSheetL} มม.)`;
 
       return {
         materialName: paper.name,
@@ -1122,8 +1126,8 @@
       const roll = appConfig.rollMaterials.find(r => r.id === inputs.materialId) || appConfig.rollMaterials[0];
       const effPieceW = inputs.pieceWidth + appConfig.bleedInch;
       const effPieceL = inputs.pieceLength + appConfig.bleedInch;
-
-      // ขนาดลูกแม่พิมพ์ gravure หน้ากว้างสูงสุด 1080 มม.
+      
+      // หน้ากว้างสูงสุดกระบอกสูบแม่พิมพ์ Gravure คือ 1080 มม.
       const maxCylinderW = 1080;
       const printWebW = Math.min(roll.width, maxCylinderW);
       const usableWebW = Math.max(10, printWebW - (inputs.gravureMargin * 2));
@@ -1135,7 +1139,7 @@
 
       if (bestUps <= 0) {
         return {
-          error: `ขนาดซองรวมตัดตก (${effPieceW.toFixed(0)} มม. × ${effPieceL.toFixed(0)} มม.) ใหญ่เกินหน้ากว้างลูกแม่พิมพ์ ${printWebW} มม. หรือเส้นรอบวงกระบอกพิมพ์ (${cylinderCircum.toFixed(0)} มม.)`
+          error: `ขนาดซองรวมตัดตก (${effPieceW.toFixed(0)} มม. × ${effPieceL.toFixed(0)} มม.) ใหญ่เกินหน้ากว้างแม่พิมพ์ ${printWebW} มม. หรือเส้นรอบวงกระบอกพิมพ์ (${cylinderCircum.toFixed(0)} มม.)`
         };
       }
 
@@ -1170,7 +1174,7 @@
 
       // Ink calculation
       const pieceAreaSqM = (inputs.pieceWidth * inputs.pieceLength) / 1000000;
-      const totalPrintedAreaSqM = pieceAreaSqM * bestUps * cylinderRevolutions * (netMeters > 0 ? (totalMeters / netMeters) : 1);
+      const totalPrintedAreaSqM = pieceAreaSqM * bestUps * cylinderRevolutions * (totalMeters / netMeters);
       const coverageRatio = inputs.inkCoveragePct / 100;
       const rawInkGrams = totalPrintedAreaSqM * coverageRatio * inputs.colorCount * appConfig.inkGramPerSqM;
       const totalInkKg = (rawInkGrams / 1000) * (1 + (appConfig.inkLossPct / 100));
@@ -1211,7 +1215,7 @@
       const unitSellingPrice = sellingPrice / inputs.orderQty;
       const unitCost = totalCost / inputs.orderQty;
 
-      const limitText = roll.width > maxCylinderW ? ` (เจียนขอบม้วนจาก ${roll.width} มม. เหลือ ${maxCylinderW} มม. ตามขนาดลูกแม่พิมพ์)` : '';
+      const limitText = roll.width > maxCylinderW ? ` (เจียนขอบม้วนจาก ${roll.width} มม. เหลือ ${maxCylinderW} มม. ตามหน้ากว้างลูกแม่พิมพ์)` : '';
 
       return {
         materialName: roll.name,
@@ -1234,9 +1238,9 @@
         inkCost,
         materialCost,
         prepressCost,
-        prepressLabel: `ค่าบล็อกแม่พิมพ์ทองแดงเหล็กแกะลาย (${inputs.colorCount} สี)`,
+        prepressLabel: `ค่าเพลตแม่พิมพ์ Offset (${inputs.colorCount} สี)`,
         pressRunCost,
-        pressRunLabel: `ค่าตั้งเครื่อง & วิ่งพิมพ์ระบบม้วน Gravure`,
+        pressRunLabel: `ค่าเตรียมพิมพ์ & ค่าวิ่งพิมพ์แผ่น`,
         totalPressHours,
         laborCost,
         energyKwh,
@@ -1260,8 +1264,9 @@
       const maxW = 176;
       const maxH = 120;
       if (appConfig.printSystem === 'offset') {
-        const paperLength = calc.paperLength || 750;
-        const paperWidth = calc.paperWidth || 530;
+        // วาดจำลองแผ่นพิมพ์เป็น สี่เหลี่ยมผืนผ้าแนวนอน (750 มม x 530 มม)
+        const paperLength = 750;
+        const paperWidth = 530;
         const scale = Math.min(maxW / paperLength, maxH / paperWidth);
         const drawL = paperLength * scale;
         const drawW = paperWidth * scale;
@@ -1284,7 +1289,7 @@
           }
         }
         svg.innerHTML = rects;
-        document.getElementById('svgCaption').textContent = `แผ่นพิมพ์ Offset ขนาด 750x530 มม. (แถบชมพูคือ Gripper)`;
+        document.getElementById('svgCaption').textContent = `แผ่นพิมพ์แนวนอน 750x530 มม. (แถบชมพูคือ Gripper)`;
       } else {
         const rollWidth = calc.rollWidth || 762;
         const cylinderCircum = calc.cylinderCircum || 550;
@@ -1316,7 +1321,7 @@
     }
 
     // =========================================================
-    // 3. ROBUST GOOGLE SHEETS FULL AUTO SYNC ENGINE
+    // 3. GOOGLE SHEETS FULL AUTO SYNC ENGINE & 3-TIER MULTI-PROXY FETCH
     // =========================================================
     function getSyncUrl(sheetKey) {
       const id = SPREADSHEET_ID;
@@ -1330,34 +1335,43 @@
       }
     }
 
-    // ระบบ 3-Tier Multi-Proxy ดึงข้อมูลข้าม CORS 100%
+    // 3-Tier Multi-Proxy Fetch (Direct -> Proxies) to bypass CORS issues on local files / GitHub pages
     async function fetchCsvWithFallback(sheetKey) {
       const directUrl = getSyncUrl(sheetKey);
+      
+      // Tier 1: Direct fetch
+      try {
+        const res = await fetch(directUrl);
+        if (res.ok) {
+          return await res.text();
+        }
+      } catch (e) {
+        console.warn("Direct fetch failed for " + sheetKey + ", trying proxy fallbacks...", e);
+      }
+      
+      // Tier 2: Proxies
+      const cleanId = SPREADSHEET_ID.replace(/.*\/d\/e\/|.*\/d\/|\/pub.*/g, '');
+      const gid = GID_MAP[sheetKey];
+      const targetUrl = `https://docs.google.com/spreadsheets/d/e/${cleanId}/pub?output=csv&gid=${gid}`;
+      
       const proxies = [
-        directUrl,
-        `https://api.allorigins.win/raw?url=${encodeURIComponent(directUrl)}`,
-        `https://corsproxy.io/?${encodeURIComponent(directUrl)}`,
-        `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(directUrl)}`
+        `about:invalid#zPythonSafez`,
+        `about:invalid#zPythonSafez`,
+        `about:invalid#zPythonSafez`
       ];
-
-      let lastError = null;
-      for (const url of proxies) {
+      
+      for (const proxyUrl of proxies) {
         try {
-          const controller = new AbortController();
-          const timeoutId = setTimeout(() => controller.abort(), 7000);
-          const res = await fetch(url, { signal: controller.signal, cache: 'no-cache' });
-          clearTimeout(timeoutId);
+          const res = await fetch(proxyUrl);
           if (res.ok) {
-            const text = await res.text();
-            if (text && text.length > 5 && !text.includes('<html') && !text.includes('<!DOCTYPE')) {
-              return text;
-            }
+            return await res.text();
           }
         } catch (e) {
-          lastError = e;
+          console.warn("Proxy fallback failed: " + proxyUrl, e);
         }
       }
-      throw new Error(`ไม่สามารถดาวน์โหลดข้อมูลแท็บ [${sheetKey}] ได้: ` + (lastError ? lastError.message : 'Timeout / CORS restriction'));
+      
+      throw new Error("ระบบไม่สามารถดาวน์โหลดไฟล์ฐานข้อมูลจากคลาวด์ชีตได้ (ติดเงื่อนไขเบราว์เซอร์ CORS) โปรดตรวจสอบสิทธิ์การแชร์ Google Sheets");
     }
 
     function parseSafeFloat(val) {
@@ -1377,10 +1391,10 @@
       const succBox = document.getElementById('googleSyncSuccessBox');
       const bannerBtn = document.getElementById('btnSyncAllBanner');
       const headerBtn = document.getElementById('btnSyncAllHeader');
-
+      
       errBox.style.display = 'none';
       succBox.style.display = 'none';
-
+      
       if (bannerBtn) {
         bannerBtn.disabled = true;
         bannerBtn.textContent = '⏳ กำลังดาวน์โหลดข้อมูลจากชีต...';
@@ -1390,18 +1404,30 @@
         headerBtn.textContent = '⏳ กำลังซิงค์...';
       }
       try {
-        // Step 1: Sync papers
+        // Step 1: Sync papers using 3-Tier robust fetch
         const paperText = await fetchCsvWithFallback('papers');
         const paperRows = parseCsvText(paperText);
         const newPapers = [];
-
+        
         paperRows.forEach((row, i) => {
           const name = findCsvValue(row, ['name', 'ชื่อ', 'รายการ', 'วัตถุดิบ', 'ชนิดกระดาษ']) || `กระดาษนำเข้า #${i+1}`;
-          const width = parseSafeFloat(findCsvValue(row, ['width', 'กว้าง', 'หน้ากว้าง'])) || 635;
-          const length = parseSafeFloat(findCsvValue(row, ['length', 'ยาว', 'ความยาว'])) || 889;
-          const price = parseSafeFloat(findCsvValue(row, ['price_per_ream', 'priceperream', 'ราคาต่อรีม', 'ราคา/รีม', 'ราคา', 'price'])) || 3000;
-          const sheets = parseSafeInt(findCsvValue(row, ['sheets_per_ream', 'sheetsperream', 'แผ่นต่อรีม', 'แผ่น/รีม', 'sheets', 'แผ่น', 'จำนวนแผ่น'])) || 500;
+          const width = parseSafeFloat(findCsvValue(row, ['width', 'กว้าง'])) || 635;
+          const length = parseSafeFloat(findCsvValue(row, ['length', 'ยาว'])) || 889;
+          let price = parseSafeFloat(findCsvValue(row, ['price', 'ราคา', 'ราคาต่อรีม'])) || 3000;
+          const sheets = parseSafeInt(findCsvValue(row, ['sheets', 'แผ่น', 'จำนวนแผ่น', 'sheetsperream'])) || 500;
+          const unit = (findCsvValue(row, ['price_unit', 'unit', 'หน่วย']) || 'per_ream').toLowerCase();
+          const weight = parseSafeFloat(findCsvValue(row, ['weight_kg', 'weight', 'น้ำหนัก', 'น้ำหนักรีม'])) || 0;
+          const gsm = parseSafeFloat(findCsvValue(row, ['gsm', 'GSM', 'แกรม'])) || 300;
 
+          // แปลงราคากระดาษหากระบุหน่วยเป็นราคาต่อ กิโลกรัม (per_kg หรือ กก.)
+          if (unit.includes('kg') || unit.includes('กก')) {
+            let reamWeight = weight;
+            if (!reamWeight || isNaN(reamWeight)) {
+              reamWeight = (width / 1000) * (length / 1000) * (gsm / 1000) * sheets;
+            }
+            price = price * reamWeight; // อัปเดตราคากระดาษต่อรีม = ราคาต่อกก. * น้ำหนักรีม (กก.)
+          }
+          
           if (name && !isNaN(width) && !isNaN(length) && !isNaN(price) && !isNaN(sheets) && width > 0 && length > 0 && sheets > 0 && price > 0) {
             newPapers.push({ id: 'p_sync_' + i + '_' + SPREADSHEET_ID.substring(0, 5), name, width, length, pricePerReam: price, sheetsPerReam: sheets });
           }
@@ -1416,8 +1442,15 @@
           const name = findCsvValue(row, ['name', 'ชื่อ', 'รายการ', 'วัตถุดิบ', 'ชนิดฟิล์ม']) || `ฟิล์มนำเข้า #${i+1}`;
           const width = parseSafeFloat(findCsvValue(row, ['width', 'กว้าง', 'หน้ากว้าง'])) || 762;
           const gsm = parseSafeFloat(findCsvValue(row, ['gsm', 'GSM', 'น้ำหนัก'])) || 20;
-          const price = parseSafeFloat(findCsvValue(row, ['price_per_kg', 'priceperkg', 'ราคาต่อกิโลกรัม', 'ราคา/กก', 'ราคา', 'price'])) || 120;
+          let price = parseSafeFloat(findCsvValue(row, ['price', 'ราคา', 'ราคาต่อกิโลกรัม'])) || 120;
+          const unit = (findCsvValue(row, ['price_unit', 'unit', 'หน่วย']) || 'per_kg').toLowerCase();
+          const weight = parseSafeFloat(findCsvValue(row, ['weight_kg', 'weight', 'น้ำหนัก', 'roll_weight_kg'])) || 15;
 
+          // แปลงราคาวัสดุม้วนหากระบุหน่วยเป็นราคาต่อ ม้วน (per_roll หรือ ม้วน)
+          if (unit.includes('roll') || unit.includes('ม้วน')) {
+            price = price / weight; // อัปเดตราคาซื้อต่อกิโลกรัม = ราคาต่อม้วน / น้ำหนักต่อม้วน (กก.)
+          }
+          
           if (name && !isNaN(width) && !isNaN(gsm) && !isNaN(price) && width > 0 && gsm > 0 && price > 0) {
             newRolls.push({ id: 'r_sync_' + i + '_' + SPREADSHEET_ID.substring(0, 5), name, width, gsm, pricePerKg: price });
           }
@@ -1432,8 +1465,8 @@
           const name = findCsvValue(row, ['item_name', 'name', 'ชื่อรายการ', 'ชื่องานหลังพิมพ์']) || `งานหลังพิมพ์ #${i+1}`;
           const type = findCsvValue(row, ['unit_type', 'type', 'รูปแบบ', 'ประเภทการคิด']) || 'setup_plus_piece';
           const setup = parseSafeFloat(findCsvValue(row, ['setup_cost', 'setup', 'ค่าบล็อก', 'ค่าตั้งต้น'])) || 500;
-          const rate = parseSafeFloat(findCsvValue(row, ['unit_cost', 'rate', 'ราคาต่อหน่วย', 'ราคา'])) || 0.15;
-
+          const rate = parseSafeFloat(findCsvValue(row, ['unit_cost', 'rate', 'ราคาต่อหน่วย'])) || 0.15;
+          
           if (name && !isNaN(setup) && !isNaN(rate) && setup >= 0 && rate >= 0) {
             newPostPress.push({ id: 'pp_sync_' + i + '_' + Date.now(), name, unitType: type, setupCost: setup, unitRate: rate, checkedByDefault: i < 3 });
           }
@@ -1443,7 +1476,7 @@
         // Step 4: Sync config_labor_energy
         const cfgText = await fetchCsvWithFallback('config_labor_energy');
         const cfgRows = parseCsvText(cfgText);
-
+        
         appConfig.sheetLaborEnergyCache = {};
         cfgRows.forEach(row => {
           const key = findCsvValue(row, ['parameter_key', 'key', 'รหัสพารามิเตอร์']);
@@ -1458,7 +1491,7 @@
         renderEstimatorPaperOptions();
         renderEstimatorPostPressOptions();
         runCalculation();
-
+        
         succBox.textContent = `✓ ซิงค์ราคากระดาษ แม่พิมพ์ ค่าแรง ค่าไฟ และราคาหมึกเฉลี่ยจาก Google Sheets สำเร็จ! (อัปเดตข้อมูลจำนวน: ${newPapers.length} กระดาษ, ${newRolls.length} ฟิล์มม้วน, ${newPostPress.length} งานหลังพิมพ์)`;
         succBox.style.display = 'block';
 
@@ -1498,76 +1531,69 @@
       }
     }
 
-    // Auto-detect CSV Delimiter (Comma, Semicolon, Tab) & Parse Quotes
+    // Auto-detect CSV delimiter (comma, semicolon, or tab)
     function parseCsvText(text) {
-      if (!text) return [];
       if (text.startsWith('\ufeff')) {
         text = text.slice(1);
       }
       const lines = text.split(/\r?\n/);
       const result = [];
       if (lines.length === 0 || !lines[0]) return result;
-
-      // Detect delimiter
+      
+      let delimiter = ',';
       const firstLine = lines[0];
-      let delim = ',';
       const commaCount = (firstLine.match(/,/g) || []).length;
       const semiCount = (firstLine.match(/;/g) || []).length;
       const tabCount = (firstLine.match(/\t/g) || []).length;
-      if (semiCount > commaCount && semiCount > tabCount) delim = ';';
-      else if (tabCount > commaCount && tabCount > semiCount) delim = '\t';
-
-      const headers = parseCsvLine(firstLine, delim).map(h => h.toLowerCase().replace(/[\s_()\/.-]/g, ''));
-
+      
+      if (semiCount > commaCount && semiCount > tabCount) {
+        delimiter = ';';
+      } else if (tabCount > commaCount && tabCount > semiCount) {
+        delimiter = '\t';
+      }
+      
+      const headers = firstLine.split(delimiter).map(h => h.trim().replace(/^["']|["']$/g, '').toLowerCase());
+      
       for (let i = 1; i < lines.length; i++) {
         const line = lines[i].trim();
         if (!line) continue;
-
-        const cols = parseCsvLine(line, delim);
-        if (cols.length === 0 || cols.every(c => c === '')) continue;
-
+        
+        const cols = [];
+        let insideQuote = false;
+        let entry = '';
+        for (let j = 0; j < line.length; j++) {
+          const char = line[j];
+          if (char === '"') {
+            insideQuote = !insideQuote;
+          } else if (char === delimiter && !insideQuote) {
+            cols.push(entry.trim().replace(/^["']|["']$/g, ''));
+            entry = '';
+          } else {
+            entry += char;
+          }
+        }
+        cols.push(entry.trim().replace(/^["']|["']$/g, ''));
+        if (cols.length === 0 || cols[0] === '') continue;
+        
         const row = {};
         headers.forEach((h, idx) => {
-          row[h] = cols[idx] !== undefined ? cols[idx] : '';
+          row[h] = cols[idx] || '';
         });
         result.push(row);
       }
       return result;
     }
 
-    function parseCsvLine(line, delim) {
-      const cols = [];
-      let insideQuote = false;
-      let entry = '';
-      for (let j = 0; j < line.length; j++) {
-        const char = line[j];
-        if (char === '"') {
-          if (insideQuote && line[j + 1] === '"') {
-            entry += '"';
-            j++;
-          } else {
-            insideQuote = !insideQuote;
-          }
-        } else if (char === delim && !insideQuote) {
-          cols.push(entry.trim().replace(/^["']|["']$/g, ''));
-          entry = '';
-        } else {
-          entry += char;
-        }
-      }
-      cols.push(entry.trim().replace(/^["']|["']$/g, ''));
-      return cols;
-    }
-
+    // Clean column matching
     function findCsvValue(row, keys) {
       if (!row) return '';
       for (let k of keys) {
-        const cleanedKey = k.toLowerCase().replace(/[\s_()\/.-]/g, '');
+        const cleanedKey = k.toLowerCase();
         if (row[cleanedKey] !== undefined && row[cleanedKey] !== '') {
           return row[cleanedKey];
         }
         for (let header in row) {
-          if (header && header.includes(cleanedKey) && row[header] !== '') {
+          if (header && header.toLowerCase().replace(/[^a-z0-9]/g, '').includes(cleanedKey.replace(/[^a-z0-9]/g, '')) && row[header] !== '') {
             return row[header];
           }
         }
@@ -1625,7 +1651,7 @@
 
     function renderEstimateResult(inputs, calc) {
       document.getElementById('resultSubtitle').textContent = `ชื่องาน: ${inputs.jobName} | จำนวน ${inputs.orderQty.toLocaleString()} ชิ้น | เทคโนโลยีพิมพ์: ${appConfig.printSystem.toUpperCase()} | พิมพ์ ${inputs.colorCount} สี`;
-
+      
       document.getElementById('kpiUps').textContent = `${calc.bestUps} ชิ้น/รอบ`;
       document.getElementById('kpiUpsSub').textContent = calc.metaOrientationSub || `${calc.chosenCols} × ${calc.chosenRows} ชิ้น`;
       document.getElementById('kpiTotalSheets').textContent = calc.kpiSheetsValue;
